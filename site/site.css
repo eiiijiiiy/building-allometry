@@ -1412,7 +1412,7 @@ h1 .amp {
   .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1160px) {
   .header-inner { flex-wrap: wrap; gap: 0.5rem; min-height: 0; padding-block: 0.6rem; }
   .brand { order: 1; }
   .header-tools { order: 2; margin-left: auto; }
@@ -1427,6 +1427,9 @@ h1 .amp {
   .nav::-webkit-scrollbar { display: none; }
   .local-badge { display: none; }
   html { scroll-padding-top: 118px; }
+}
+
+@media (max-width: 900px) {
   .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .stat:nth-child(4) { border-left: 0; padding-left: 0; }
   .stat { padding-block: 1.15rem; }
