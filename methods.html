@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Materials &amp; methods · Building allometry and cooling demand</title>
+<meta name="description" content="The public statistics, building-stock and 3D datasets, the fitting and simulation pipeline, and what has been validated.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f8f6f1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Materials &amp; methods · Building allometry and cooling demand">
+<meta property="og:description" content="The public statistics, building-stock and 3D datasets, the fitting and simulation pipeline, and what has been validated.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e5c57'/%3E%3Crect x='6' y='19' width='4' height='7' rx='1' fill='%23f8f6f1' opacity='.55'/%3E%3Crect x='12' y='14' width='4' height='12' rx='1' fill='%23f8f6f1' opacity='.75'/%3E%3Crect x='18' y='9' width='4' height='17' rx='1' fill='%23f8f6f1'/%3E%3Crect x='24' y='5' width='3' height='21' rx='1' fill='%23f8f6f1' opacity='.7'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site/site.css">
+<script>(function(){try{var s=localStorage.getItem('ba-theme');var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',s||(d?'dark':'light'));}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+</head>
+<body class="page-methods">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="Building allometry and cooling demand — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+  <rect x="3" y="19" width="6" height="10" rx="1.4" fill="currentColor" opacity=".38"/>
+  <rect x="12" y="12" width="6" height="17" rx="1.4" fill="currentColor" opacity=".62"/>
+  <rect x="21" y="5" width="6" height="24" rx="1.4" fill="currentColor"/>
+  <path d="M3 21.5 30 4.5" stroke="currentColor" stroke-width="1.3" opacity=".55" stroke-linecap="round"/>
+</svg>
+      <span class="brand-text">
+        <strong>Building allometry</strong>
+        <span>&amp; cooling demand</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="Site sections">
+        <a href="index.html">Overview</a>
+        <a href="abstract.html">Abstract</a>
+        <a href="introduction.html">Introduction</a>
+        <a href="methods.html" class="is-active" aria-current="page">Methods</a>
+        <a href="results.html">Results</a>
+        <a href="discussion.html">Discussion</a>
+        <span class="nav-sep" aria-hidden="true"></span>
+        <a href="literature-review.html">Literature</a>
+        <a href="concepts.html">Concepts</a>
+    </nav>
+    <div class="header-tools">
+      <span class="local-badge" title="Served from the local research workspace"><span class="dot" aria-hidden="true"></span>local build</span>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch colour theme" title="Switch colour theme">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+  <circle cx="12" cy="12" r="4.2"/>
+  <path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/>
+</svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">Section 02 of 04 <span class="sep">·</span> Building allometry &amp; cooling demand</p>
+    <h1>Materials &amp; methods</h1>
+    <p class="page-sub">The public statistics, building-stock and 3D datasets, the fitting and simulation pipeline, and what has been validated.</p>
+    <p class="page-meta">Draft synthesis ready <span class="sep">·</span> updated 2 December 2026</p>
+  </div>
+</section>
+<div class="wrap mm"><nav class="mm-jump" aria-label="Subsections"><a href="#mm-data">Data</a> <span aria-hidden="true">·</span> <a href="#mm-methods">Methods</a></nav><section class="mm-subsection" id="mm-data">
+      <header class="mm-head">
+        <p class="mm-index">Subsection 01</p>
+        <h2>Data</h2>
+        <p class="mm-lede">The published energy statistics, building-stock inventories and 3D models the study rests on.</p>
+      </header>
+      <div class="mm-block is-synthesis">
+        <p class="mm-label">Paper synthesis <span>for future drafting</span></p>
+        <div class="prose"><p>The study combines two data families that are strong at opposite ends of the chain. Hong Kong's published statistics set the control totals: territory residential electricity by fuel and end use (C&amp;SD tables 915-91201 and 915-91202; EMSD HKEEUD 2026), housing-segment totals for four segments, and the air-conditioning share of residential electricity — 40.3% in 2024, or 5,099 GWh. Below territory level only Hong Kong Electric publishes consumption: four districts plus Lamma, half-yearly from 2021H1, about 19.5% of residential electricity; CLP Power publishes nothing sub-territorially. Building geometry comes from two independent sources: OpenStreetMap footprints and heights (57,448,787 tagged buildings, 57,100,994 valid) inside GHSL urban centres for the allometric fits, and CityGML/3DCityDB models of New York, Tokyo and Zurich for solar simulation. HK-BFETD, the Housing Authority estate stock and 2021 census geographies provide the denominators that close the frame. The asymmetry is deliberate: no public source gives metered building-level cooling demand, so the join between exposure and demand remains an inference, and every quantity carries its link and its assumption.</p>
+<p><strong>Drafting notes</strong></p>
+<ul>
+<li>Quote control totals by segment before any per-building allocation; EMSD Table 22 is the segment total, tables 23–26 carry the end uses.</li>
+<li>The HKE series covers Hong Kong Island and Lamma only — say so wherever a district map is implied.</li>
+<li>Report height provenance (<code>measured_share</code>, 3.4–99.5%) wherever height enters the argument.</li>
+<li>Treat the global building survey as assessed, not ingested.</li>
+</ul></div>
+      </div>
+      <div class="mm-block is-details">
+        <p class="mm-label">Details</p>
+        <div class="prose"><p>Table 1. Data sources.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Dataset</th>
+<th>Granularity / coverage</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HK Electric</td>
+<td>District consumption by customer type</td>
+<td>4 districts + Lamma; half-yearly, 2021H1–2025H2; GWh</td>
+<td>The only sub-territorial series</td>
+</tr>
+<tr>
+<td>CLP Power</td>
+<td>Sales by customer segment</td>
+<td>Territory; quarterly, 2020Q1–2026Q3</td>
+<td>Territory control total</td>
+</tr>
+<tr>
+<td>C&amp;SD</td>
+<td>Tables 915-91201 / 915-91202</td>
+<td>Monthly 1979→; annual 2013–2025; TJ</td>
+<td>Electricity totals by user type</td>
+</tr>
+<tr>
+<td>EMSD</td>
+<td>HKEEUD 2026, tables 03, 08, 17, 22–26</td>
+<td>Annual 2014–2024; 4 housing segments, 8 end uses</td>
+<td>Segment and end-use totals; AC share</td>
+</tr>
+<tr>
+<td>EMSD</td>
+<td>ECIB residential benchmarks R1, R21, R22, R23, R3</td>
+<td>Sample-based; MJ/m² saleable floor area per year</td>
+<td>Intensity benchmark for allocation</td>
+</tr>
+<tr>
+<td>HK Housing Authority</td>
+<td>Common-area electricity; 245 PRH estates</td>
+<td>Territory totals and per-flat averages</td>
+<td>Common-area context; estate stock frame</td>
+</tr>
+<tr>
+<td>HK-BFETD</td>
+<td>Building Function and Energy Typology Dataset v1.0.0</td>
+<td>341,153 records; footprint, floors, function classes</td>
+<td>Building-level stock frame</td>
+</tr>
+<tr>
+<td>C&amp;SD</td>
+<td>2021 census geographies: MHE (540), SSG (2,342), DCCA (452), plus LSG/STPU/LTPU/HMABG/DCD</td>
+<td>Population, households, housing type</td>
+<td>Denominators for per-capita estimates</td>
+</tr>
+<tr>
+<td>OpenStreetMap</td>
+<td>Buildings with <code>height</code> or <code>building:levels</code></td>
+<td>57,448,787 tagged; 57,100,994 valid</td>
+<td>Building geometry for allometric fits</td>
+</tr>
+<tr>
+<td>GHSL (JRC)</td>
+<td>Urban Centre Database R2024A</td>
+<td>11,422 urban centres</td>
+<td>Consistent city boundaries</td>
+</tr>
+<tr>
+<td>CityGML / 3DCityDB</td>
+<td>New York, Tokyo and Zurich models; Hong Kong terrain sample</td>
+<td>LoD1 / LoD2; city-scale databases</td>
+<td>Solar simulation</td>
+</tr>
+<tr>
+<td>Terrain</td>
+<td>Local TIN and regional relief</td>
+<td>30 m local meshes; coarser regional layer</td>
+<td>Terrain shading in the solar model</td>
+</tr>
+<tr>
+<td>Global building survey</td>
+<td>3D-GloBFP, GlobalBuildingAtlas, Google Open Buildings, Microsoft Global ML, EUBUCCO, PLATEAU</td>
+<td>Global / regional / national</td>
+<td>Assessed for supplementing OSM; not ingested</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Registers and files</strong></p>
+<ul>
+<li><a href="README.md">Data inventory</a> — every source, its granularity and its retrieval route</li>
+<li><a href="sources.csv">Source register</a> — URLs and retrieval dates</li>
+<li><a href="data/manifest.csv">Manifest</a> — URL, size, SHA-256 and retrieval date per mirrored file</li>
+<li><a href="data/emsd/REVIEW.md">EMSD table review</a> — table-by-table checks and population mapping</li>
+<li><a href="public statistics/hk/hk_residential_energy_and_population.xlsx">Public statistics workbook</a> — consolidated sheets</li>
+<li><a href="work/global_building_sources/README.md">Global building source survey</a> — coverage matrix</li>
+<li><a href="data/terrain_preview/README.md">Terrain previews</a> — what the 30 m terrain preparation produces</li>
+</ul></div>
+      </div>
+    </section><section class="mm-subsection" id="mm-methods">
+      <header class="mm-head">
+        <p class="mm-index">Subsection 02</p>
+        <h2>Methods</h2>
+        <p class="mm-lede">How building geometry becomes irradiance, and how irradiance becomes a cooling-demand estimate.</p>
+      </header>
+      <div class="mm-block is-synthesis">
+        <p class="mm-label">Paper synthesis <span>for future drafting</span></p>
+        <div class="prose"><p>Geometry becomes irradiance, and irradiance becomes a demand estimate, through three linked procedures. Allometric relations are fitted on base-10 logarithms, <code>log10(Y) = a + b·log10(X)</code>, with three estimators — OLS, a Huber M-estimator and orthogonal distance regression — and ODR primary because both axes carry measurement error. Five relations are fitted across a purposive 16-city panel (8,363,771 tagged buildings, 8,330,260 valid) and a 103-city coverage panel, with rows filtered on plausible height, perimeter and footprint ranges. Solar exposure is simulated, not approximated: CityGML models are imported into 3DCityDB v5, tiled at 100 m and ray-traced with Embree; every blocked ray is attributed to another building, terrain, the building itself or unclassified, and the balance is checked before results are saved. Cooling demand is deliberately not simulated. Segment totals are allocated by floor area × ECIB intensity, and the air-conditioning share (40.3% of 2024 residential electricity) converts allocated electricity into a cooling estimate; solar results enter as a relative exposure measure, not a direct kWh conversion. The join is an inference and is reported as one.</p>
+<p><strong>Drafting notes</strong></p>
+<ul>
+<li>Report the estimator and its native R² for every exponent; do not compare ODR and OLS rankings.</li>
+<li>State the height proxy rule (<code>height</code> tag, else 3.0 × <code>building:levels</code>) and the measured share.</li>
+<li>Solar totals are incident radiation on surfaces — not PV; vegetation is absent from the model.</li>
+<li>The allocation is a four-step estimate; the degree-day adjustment is proposed, not calibrated (to be confirmed).</li>
+</ul></div>
+      </div>
+      <div class="mm-block is-details">
+        <p class="mm-label">Details</p>
+        <div class="prose"><p><strong>Pipeline — geometry to irradiance.</strong></p>
+<ol>
+<li><strong>Import.</strong> <code>import_citygml_v5.py</code> loads LoD2 semantic surfaces into 3DCityDB v5; LoD1 solids are converted to roof and wall receivers as a fallback.</li>
+<li><strong>Tile.</strong> <code>tile_citydb_v5.py</code> builds a <code>solar_tiling</code> sidecar: 100 m surface tiles, one tile of shadow buffer, a 5 × 5 detailed-terrain patch and a 20 km terrain neighbourhood, so runs resume by tile.</li>
+<li><strong>Trace.</strong> Native Embree scenes are built per tile. Rays leave surface sample points, the emitting polygon is excluded from shadowing itself, and each nearest hit is classified as another building, terrain, self or unclassified.</li>
+<li><strong>Close.</strong> Received energy is derived and the balance is checked before saving: <code>received = full − (blocked_other + blocked_terrain + blocked_self + blocked_unclassified)</code>.</li>
+<li><strong>Aggregate.</strong> <code>collect_solar_results.py</code> writes one row per building plus summary JSON, distributions, blocked-share ECDFs and maps.</li>
+</ol>
+<p><strong>Fitting specification.</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Specification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Model</td>
+<td><code>log10(Y) = a + b·log10(X)</code></td>
+</tr>
+<tr>
+<td>Estimators</td>
+<td>OLS (<code>scipy.stats.linregress</code>), Huber (IRLS, 1.345σ), ODR (<code>scipy.odr</code>, spread errors)</td>
+</tr>
+<tr>
+<td>Relations</td>
+<td>perimeter → height; footprint → height; volume → wall; volume → footprint; perimeter → footprint (16-city panel)</td>
+</tr>
+<tr>
+<td>Validity</td>
+<td>height 1–500 m; perimeter 2–10,000 m; footprint 2–1,000,000 m²; finite; <code>wall_volume_valid</code></td>
+</tr>
+<tr>
+<td>Height proxy</td>
+<td><code>height</code> tag (feet converted), else <code>3.0 × building:levels</code>; <code>E_Height_source</code> records which</td>
+</tr>
+<tr>
+<td>Panels</td>
+<td>16-city purposive panel; 103-city coverage panel; 517-city cohort (≥ 5,000 valid buildings)</td>
+</tr>
+<tr>
+<td>Primary estimator</td>
+<td>ODR, with orthogonal R²; vertical R² reported separately</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Validation.</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Manifests</td>
+<td>18 files with URL, size, SHA-256 and retrieval date</td>
+</tr>
+<tr>
+<td>EMSD consistency</td>
+<td>77 cross-table checks, zero failures (residuals ≤ 4 TJ)</td>
+</tr>
+<tr>
+<td>Allometric audit</td>
+<td>192 coefficients reproduced to 4.98 × 10⁻⁵</td>
+</tr>
+<tr>
+<td>Boundary audit</td>
+<td>16/16 urban centres correct; 0 of 8,363,771 centroids outside</td>
+</tr>
+<tr>
+<td>CityGML vs OSM</td>
+<td>KS 0.03–0.08 for wall area; 0.02–0.11 for volume (NYC/Tokyo/Zurich)</td>
+</tr>
+<tr>
+<td>Solar closure</td>
+<td>maximum relative error of order 10⁻¹⁵</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Files and code</strong></p>
+<ul>
+<li><a href="figures/osm/ghsl_city_relations.md">Allometric relations — 16 cities</a></li>
+<li><a href="citydb-solar-embree/README.md">CityDB solar toolchain</a></li>
+<li><a href="work/area_compare/figure_caption.md">CityGML vs OSM comparison</a></li>
+<li><a href="solar_radiation_notes_corrected.md">Solar radiation notes</a></li>
+<li><a href="scripts/terrain/README.md">Terrain preparation</a></li>
+<li><a href="work/globe_osm/README.md">OSM pipeline notes</a></li>
+</ul></div>
+      </div>
+    </section><p class="mm-note">This scaffold is replaced when <code>site/content/methods.md</code> is added.</p></div>
+<nav class="pager wrap" aria-label="Section navigation"><a class="pager-link pager-prev" href="introduction.html"><span class="pager-label">Previous</span><strong>Introduction</strong></a><a class="pager-link pager-next" href="results.html"><span class="pager-label">Next</span><strong>Results</strong></a></nav>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="index.html" aria-label="Home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+  <rect x="3" y="19" width="6" height="10" rx="1.4" fill="currentColor" opacity=".38"/>
+  <rect x="12" y="12" width="6" height="17" rx="1.4" fill="currentColor" opacity=".62"/>
+  <rect x="21" y="5" width="6" height="24" rx="1.4" fill="currentColor"/>
+  <path d="M3 21.5 30 4.5" stroke="currentColor" stroke-width="1.3" opacity=".55" stroke-linecap="round"/>
+</svg>
+        <span class="brand-text"><strong>Building allometry</strong><span>&amp; cooling demand</span></span>
+      </a>
+      <p>How building size, form and urban geometry shape cooling energy demand. A working research site — part literature map, part paper draft.</p>
+    </div>
+    <div class="footer-col">
+      <h3>The paper</h3>
+      <ul><li><a href="abstract.html">Abstract</a></li>
+<li><a href="introduction.html">Introduction</a></li>
+<li><a href="methods.html">Materials &amp; methods</a></li>
+<li><a href="results.html">Results</a></li>
+<li><a href="discussion.html">Discussion</a></li></ul>
+    </div>
+    <div class="footer-col">
+      <h3>Deliverables</h3>
+      <ul>
+        <li><a href="urban_shading_literature_review.html">Urban shading review</a></li>
+        <li><a href="urban_building_scaling_allometry_review.html">Scaling &amp; allometry review</a></li>
+        <li><a href="building_energy_collaboration_network.html">Building energy review</a></li>
+        <li><a href="urban_morphology_solar_potential_collaboration_network.html">3D form &amp; solar review</a></li>
+        <li><a href="literature-review.html">Literature review page</a></li>
+<li><a href="concepts.html">Basic concepts page</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h3>This build</h3>
+      <p class="footer-note">Static site generated from <code>site/</code> by <code>scripts/build_site.py</code>.<br>
+      Serve it locally with <code>python3 -m http.server 8877</code> and open <code>http://127.0.0.1:8877/</code>.</p>
+    </div>
+  </div>
+  <div class="wrap footer-base">
+    <span>Local research build · 2 December 2026</span>
+    <span>Working paper in progress · intended for a top-venue submission</span>
+  </div>
+</footer>
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close image">×</button>
+  <figure><img id="lightboxImage" alt=""><figcaption id="lightboxCaption"></figcaption></figure>
+</div>
+<script src="site/site.js" defer></script>
+</body>
+</html>

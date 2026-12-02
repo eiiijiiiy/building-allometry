@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From Solar Irradiation to Coil Load — Surface and Zone Heat Balances</title>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$']], displayMath: [['$$','$$']], tags: 'ams' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+:root{
+  --paper:#ffffff; --bg:#f4f6f8; --ink:#16202a; --muted:#5c6b78;
+  --line:#dde3e8; --accent:#0b5c8a; --accent-dk:#083f5e; --warm:#b3541e;
+  --tint:#eef4f8;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+ font:16px/1.68 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+ -webkit-font-smoothing:antialiased}
+.hero{background:linear-gradient(135deg,#07293f 0%,#0b5c8a 60%,#127e9e 100%);color:#fff;padding:60px 24px 54px}
+.hero .inner{max-width:1040px;margin:0 auto}
+.eyebrow{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:#9fd3e8;margin:0 0 14px;font-weight:600}
+.hero h1{font-size:2.15rem;line-height:1.18;margin:0 0 14px;font-weight:650;letter-spacing:-.015em;max-width:900px}
+.hero p.lede{font-size:1.06rem;line-height:1.6;color:#d9edf5;margin:0 0 22px;max-width:780px}
+.hero .meta{font-size:.82rem;color:#a9cfe0;margin:0}
+nav.toc{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px 26px;max-width:1040px;margin:-30px auto 40px;box-shadow:0 12px 32px rgba(7,41,63,.10)}
+nav.toc h2{font-size:.76rem;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin:0 0 12px;font-weight:650}
+nav.toc ol{margin:0;padding-left:1.15em;columns:2;column-gap:36px;font-size:.93rem}
+nav.toc li{margin:0 0 7px;break-inside:avoid}
+nav.toc a{color:var(--accent);text-decoration:none}
+nav.toc a:hover{text-decoration:underline}
+main{max-width:1040px;margin:0 auto;padding:0 24px 90px}
+section{margin:0 0 46px}
+h2{font-size:1.42rem;line-height:1.25;margin:44px 0 8px;color:var(--accent-dk);letter-spacing:-.01em}
+h3{font-size:1.06rem;margin:28px 0 6px;color:var(--ink)}
+p{margin:10px 0}
+.lead-in{color:var(--muted);font-size:.98rem}
+.eq{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:12px 18px 8px;margin:18px 0;overflow-x:auto}
+.eq.alt{border-left-color:var(--warm)}
+.eq .src{display:block;margin-top:6px;padding-top:8px;border-top:1px dashed var(--line);font-size:.78rem;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.eq .src b{color:var(--warm);font-weight:600}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.9rem;background:var(--paper)}
+caption{caption-side:top;text-align:left;font-size:.8rem;color:var(--muted);padding:0 0 6px}
+th,td{border:1px solid var(--line);padding:7px 10px;vertical-align:top;text-align:left}
+th{background:var(--tint);font-weight:600;color:var(--accent-dk)}
+tbody tr:nth-child(even){background:#fafbfc}
+code{background:#eef2f5;padding:1px 5px;border-radius:4px;font-size:.88em}
+.note{background:#fff8e6;border:1px solid #efd9a9;border-radius:8px;padding:13px 16px;margin:18px 0;font-size:.92rem}
+.note strong{color:#8a5a10}
+.warn{background:#fcefee;border-color:#f0c9c5}
+.warn strong{color:#9b2f24}
+.defs{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:6px 20px;margin:16px 0}
+.defs dt{font-weight:650;color:var(--accent-dk);margin-top:12px}
+.defs dd{margin:2px 0 10px 0}
+.flow{background:#0d2b3d;color:#d7ecf5;border-radius:8px;padding:16px 20px;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-x:auto;margin:18px 0}
+.tight li{margin:3px 0}
+footer{border-top:1px solid var(--line);background:var(--paper);padding:26px 24px;color:var(--muted);font-size:.82rem}
+footer .inner{max-width:1040px;margin:0 auto}
+.mjx-container{overflow-x:auto;overflow-y:hidden}
+@media (max-width:720px){
+  .hero h1{font-size:1.7rem}
+  nav.toc ol{columns:1}
+  table{font-size:.84rem}
+}
+/* ---------- reading annotations ---------- */
+::highlight(hl-yellow){background-color:#ffe98a;color:#16202a}
+::highlight(hl-green){background-color:#b9f0c0;color:#16202a}
+::highlight(hl-blue){background-color:#b8dcff;color:#16202a}
+::highlight(hl-pink){background-color:#ffc6d9;color:#16202a}
+::highlight(hl-flash){background-color:#ffb347;color:#16202a}
+
+.annot-ui{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
+.annot-ui button{font-family:inherit}
+#annot-toolbar{position:fixed;z-index:9998;display:none;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 10px;box-shadow:0 8px 24px rgba(7,41,63,.18)}
+#annot-toolbar.on{display:flex}
+#annot-toolbar .tb-label{font-size:.7rem;font-weight:650;color:var(--muted);letter-spacing:.05em;text-transform:uppercase;margin-right:2px}
+#annot-toolbar .sw,#annot-pop .sw{width:22px;height:22px;border-radius:50%;border:1px solid rgba(0,0,0,.15);cursor:pointer;padding:0;flex:0 0 auto}
+.sw[data-color="yellow"]{background:#ffe98a}
+.sw[data-color="green"]{background:#b9f0c0}
+.sw[data-color="blue"]{background:#b8dcff}
+.sw[data-color="pink"]{background:#ffc6d9}
+#annot-toolbar .sw:hover{transform:scale(1.1)}
+#annot-toolbar .tb-sep{width:1px;height:20px;background:var(--line);margin:0 2px}
+#annot-toolbar .note-btn{border:0;background:var(--tint);color:var(--accent-dk);font-size:.75rem;font-weight:600;padding:5px 10px;border-radius:999px;cursor:pointer}
+#annot-toolbar .note-btn:hover{background:#dcebf5}
+
+#annot-pop{position:fixed;z-index:9999;display:none;width:340px;max-width:calc(100vw - 24px);background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 16px 48px rgba(7,41,63,.22);padding:14px}
+#annot-pop.on{display:block}
+#annot-pop .q{font-size:.8rem;color:var(--muted);font-style:italic;border-left:3px solid #ffe98a;padding-left:8px;margin:0 0 10px;max-height:72px;overflow:auto;white-space:pre-wrap}
+#annot-pop textarea{width:100%;min-height:86px;resize:vertical;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;font-size:.88rem;color:var(--ink);background:#fff}
+#annot-pop textarea:focus{outline:2px solid #b9dcf0;outline-offset:1px}
+#annot-pop .row{display:flex;align-items:center;gap:7px;margin-top:10px}
+#annot-pop .row .grow{flex:1;font-size:.7rem;color:var(--muted);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#annot-pop .sw{width:20px;height:20px}
+#annot-pop .sw.sel{outline:2px solid var(--accent);outline-offset:2px}
+#annot-pop .btn{border:1px solid var(--line);background:#fff;color:var(--ink);font-size:.78rem;padding:6px 11px;border-radius:8px;cursor:pointer}
+#annot-pop .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+#annot-pop .btn.danger{color:#9b2f24;border-color:#f0c9c5}
+#annot-pop .btn:hover{filter:brightness(.97)}
+
+#annot-toggle{position:fixed;right:18px;bottom:18px;z-index:9997;border:1px solid var(--line);background:#fff;color:var(--accent-dk);font-weight:600;font-size:.8rem;padding:9px 13px;border-radius:999px;box-shadow:0 8px 24px rgba(7,41,63,.16);cursor:pointer;display:flex;align-items:center;gap:8px}
+#annot-toggle:hover{background:#f7fafc}
+#annot-toggle .count{background:var(--accent);color:#fff;border-radius:999px;font-size:.7rem;padding:1px 7px;min-width:18px;text-align:center}
+
+#annot-panel{position:fixed;top:0;right:0;bottom:0;width:360px;max-width:92vw;background:#fff;border-left:1px solid var(--line);box-shadow:-12px 0 36px rgba(7,41,63,.16);z-index:9996;transform:translateX(105%);transition:transform .22s ease;display:flex;flex-direction:column}
+body.annot-open #annot-panel{transform:none}
+#annot-panel .head{padding:16px 18px 12px;border-bottom:1px solid var(--line)}
+#annot-panel .head .row{display:flex;align-items:flex-start;gap:8px}
+#annot-panel .head h2{font-size:1rem;margin:0 0 4px;color:var(--accent-dk);flex:1}
+#annot-panel .head p{margin:0;font-size:.75rem;color:var(--muted);line-height:1.55}
+#annot-panel .tools{display:flex;gap:6px;flex-wrap:wrap;padding:10px 18px;border-bottom:1px solid var(--line)}
+#annot-panel .btn,.annot-item .actions button{border:1px solid var(--line);background:#fff;color:var(--ink);font-size:.72rem;padding:5px 9px;border-radius:7px;cursor:pointer}
+#annot-panel .btn:hover,.annot-item .actions button:hover{background:#f4f7f9}
+#annot-list{flex:1;overflow:auto;padding:12px 14px 20px}
+#annot-empty{padding:22px 18px;color:var(--muted);font-size:.84rem;line-height:1.65}
+.annot-item{border:1px solid var(--line);border-left:4px solid #ffe98a;border-radius:10px;padding:10px 12px;margin:0 0 10px;background:#fff}
+.annot-item:hover{background:#fafcfd}
+.annot-item .quote{font-size:.82rem;line-height:1.5;color:var(--ink);margin:0 0 6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.annot-item .note{font-size:.8rem;line-height:1.55;color:var(--accent-dk);background:var(--tint);border-radius:6px;padding:6px 8px;margin:0 0 6px;white-space:pre-wrap;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.annot-item .meta{font-size:.68rem;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+.annot-item .meta .where{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.annot-item .actions{display:none;gap:4px;margin-top:8px}
+.annot-item:hover .actions{display:flex}
+
+#annot-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#0d2b3d;color:#eaf5fb;font-size:.78rem;padding:9px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:all .2s ease;z-index:10000;max-width:min(92vw,560px);text-align:center}
+#annot-toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media print{
+  body{background:#fff}
+  .hero{background:#fff;color:#000;border-bottom:2px solid #000}
+  nav.toc{display:none}
+  .eq{break-inside:avoid}
+  a{color:#000;text-decoration:none}
+  #annot-toolbar,#annot-pop,#annot-panel,#annot-toggle,#annot-toast{display:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="inner">
+    <p class="eyebrow">Technical note · Building energy</p>
+    <h1>From Solar Irradiation to Coil Load</h1>
+    <p class="lede">The surface heat balance, the zone air heat balance, and the ASHRAE load hierarchy — with every equation traced to its source, and every symbol defined at first use.</p>
+    <p class="meta">Prepared for the Hong Kong residential cooling proxy study · 1 December 2026 · Sources: ASHRAE Handbook—Fundamentals and EnergyPlus 26.1 Engineering Reference</p>
+  </div>
+</header>
+
+<nav class="toc">
+  <h2>Contents</h2>
+  <ol start="0">
+    <li><a href="#s0">Scope, conventions and how to read the equations</a></li>
+    <li><a href="#s1">Symbols and abbreviations</a></li>
+    <li><a href="#s2">Sol-air temperature</a></li>
+    <li><a href="#s3">Space heat gain, space cooling load and coil load</a></li>
+    <li><a href="#s4">The surface heat balance</a></li>
+    <li><a href="#s5">The zone air heat balance</a></li>
+    <li><a href="#s6">From heat gain to cooling load</a></li>
+    <li><a href="#s7">End-to-end calculation procedure</a></li>
+    <li><a href="#s8">Where solar, temperature, wind, people and equipment enter</a></li>
+    <li><a href="#s9">Illustrative numerical example</a></li>
+    <li><a href="#s10">Sources</a></li>
+  </ol>
+</nav>
+
+<main>
+
+<!-- ================= SECTION 0 ================= -->
+<section id="s0">
+  <h2>0. Scope, conventions and how to read the equations</h2>
+  <p>This note assembles, in one place, the definitions and equations needed before any calculation of solar-induced cooling load. It follows two traditions that describe the same physics:</p>
+  <ul class="tight">
+    <li><strong>The ASHRAE (American Society of Heating, Refrigerating and Air-Conditioning Engineers) design-load tradition</strong> — <em>ASHRAE Handbook—Fundamentals</em>, Chapter 17 (Residential Cooling and Heating Load Calculations) and Chapter 18 (Nonresidential Cooling and Heating Load Calculations). It defines the three quantities used throughout this note — space heat gain, space cooling load and coil load — and calculates them with the radiant time series (RTS) or the cooling load temperature difference / cooling load factor (CLTD/CLF) methods.</li>
+    <li><strong>The EnergyPlus simulation tradition</strong> — an hourly simulation that solves a surface heat balance for every exterior and interior surface and a zone air heat balance for every thermal zone at every timestep. The authoritative description is the <em>EnergyPlus 26.1 Engineering Reference</em>.</li>
+  </ul>
+  <p>The two are not in conflict. ASHRAE methods are design-load procedures; EnergyPlus solves the same balances numerically. Where an equation is taken from one of them, the source tag under the equation names the document, the section and, where available, the original equation number.</p>
+
+  <h3>Conventions used in this note</h3>
+  <ul class="tight">
+    <li><strong>Sign convention:</strong> heat flow is positive <em>into</em> the control volume being considered (outside face, inside face, or zone air).</li>
+    <li><strong>Flux and rate:</strong> a double-primed quantity, $q''$, is a heat flux in watts per square metre (W/m²); a plain $Q$ is a heat transfer rate in watts (W); an annual quantity is in kilowatt-hours (kWh).</li>
+    <li><strong>Temperature:</strong> $T$ is in degrees Celsius (°C) unless stated otherwise; absolute temperatures in Stefan–Boltzmann terms are in kelvin (K).</li>
+    <li><strong>Equation numbers:</strong> numbers in square brackets, such as [3], are local to this note. The source tag gives the original numbering in the cited document.</li>
+    <li><strong>Symbols:</strong> every symbol is given its full name and unit at its first appearance, and all symbols and abbreviations are collected in Section 1.</li>
+  </ul>
+  <div class="note"><strong>Reading note.</strong> Equations are typeset with MathJax, loaded from a content delivery network; offline, the LaTeX source remains visible as plain text. This copy also supports reading annotations: select text to open the highlight toolbar, then click a highlight to attach or edit a note. Annotations are stored in this browser’s local storage, not inside the file; use the Annotations panel to export or import them as JSON or Markdown.</div>
+</section>
+
+<!-- ================= SECTION 1 ================= -->
+<section id="s1">
+  <h2>1. Symbols and abbreviations</h2>
+  <p>The tables below are the master list. Each symbol is defined again where it first appears in an equation, so the document can be read section by section.</p>
+
+  <h3>1.1 Symbols</h3>
+  <table>
+    <caption>Table 1. Symbols used in this note.</caption>
+    <thead><tr><th style="width:90px">Symbol</th><th>Full name</th><th style="width:120px">Unit</th></tr></thead>
+    <tbody>
+      <tr><td>$Q$</td><td>heat transfer rate</td><td>W</td></tr>
+      <tr><td>$q''$</td><td>heat flux — heat transfer rate per unit area</td><td>W/m²</td></tr>
+      <tr><td>$Q_{\text{coil}}$</td><td>cooling coil load</td><td>W</td></tr>
+      <tr><td>$Q_{\text{space}}$</td><td>space cooling load</td><td>W</td></tr>
+      <tr><td>$Q_{\text{OA}}$</td><td>outdoor-air load</td><td>W</td></tr>
+      <tr><td>$Q_{\text{fan}}$</td><td>fan heat added to the air stream</td><td>W</td></tr>
+      <tr><td>$G$</td><td>global horizontal irradiance</td><td>W/m²</td></tr>
+      <tr><td>$I_b$</td><td>beam (direct) normal irradiance</td><td>W/m²</td></tr>
+      <tr><td>$I_d$</td><td>diffuse horizontal irradiance</td><td>W/m²</td></tr>
+      <tr><td>$I_t$</td><td>total solar irradiance on a tilted surface</td><td>W/m²</td></tr>
+      <tr><td>$I_g$</td><td>ground-reflected solar irradiance</td><td>W/m²</td></tr>
+      <tr><td>$\theta$</td><td>angle of incidence between the sun's rays and the surface normal</td><td>rad</td></tr>
+      <tr><td>$\theta_z$</td><td>solar zenith angle</td><td>rad</td></tr>
+      <tr><td>$\alpha$</td><td>solar absorptance</td><td>–</td></tr>
+      <tr><td>$\varepsilon$</td><td>longwave emissivity</td><td>–</td></tr>
+      <tr><td>$\rho_g$</td><td>ground solar reflectance (albedo)</td><td>–</td></tr>
+      <tr><td>$\tau$</td><td>solar transmittance</td><td>–</td></tr>
+      <tr><td>$U$</td><td>thermal transmittance (U-value)</td><td>W/m²K</td></tr>
+      <tr><td>$h_o$</td><td>exterior surface convection coefficient</td><td>W/m²K</td></tr>
+      <tr><td>$h_i$</td><td>interior surface convection coefficient</td><td>W/m²K</td></tr>
+      <tr><td>$\sigma$</td><td>Stefan–Boltzmann constant, $5.670374\times10^{-8}$</td><td>W/m²K⁴</td></tr>
+      <tr><td>$\dot m$</td><td>mass flow rate</td><td>kg/s</td></tr>
+      <tr><td>$c_p$</td><td>specific heat capacity at constant pressure</td><td>J/kgK</td></tr>
+      <tr><td>$A$</td><td>area</td><td>m²</td></tr>
+      <tr><td>$F$</td><td>view factor (angle factor)</td><td>–</td></tr>
+      <tr><td>$r_k$</td><td>radiant time factor for a lag of $k$ hours</td><td>–</td></tr>
+      <tr><td>$V$</td><td>wind speed</td><td>m/s</td></tr>
+      <tr><td>$COP$</td><td>coefficient of performance</td><td>–</td></tr>
+      <tr><td>$P$</td><td>power</td><td>W</td></tr>
+    </tbody>
+  </table>
+
+  <h3>1.2 Abbreviations</h3>
+  <table>
+    <caption>Table 2. Abbreviations used in this note.</caption>
+    <thead><tr><th style="width:90px">Abbreviation</th><th>Full name</th></tr></thead>
+    <tbody>
+      <tr><td>AHU</td><td>air-handling unit</td></tr>
+      <tr><td>ASHRAE</td><td>American Society of Heating, Refrigerating and Air-Conditioning Engineers</td></tr>
+      <tr><td>CLF</td><td>cooling load factor</td></tr>
+      <tr><td>CLTD</td><td>cooling load temperature difference</td></tr>
+      <tr><td>COP</td><td>coefficient of performance</td></tr>
+      <tr><td>CTF</td><td>conduction transfer function</td></tr>
+      <tr><td>DHI</td><td>diffuse horizontal irradiance</td></tr>
+      <tr><td>DNI</td><td>direct normal irradiance</td></tr>
+      <tr><td>DOAS</td><td>dedicated outdoor air system</td></tr>
+      <tr><td>EPW</td><td>EnergyPlus weather file</td></tr>
+      <tr><td>GHI</td><td>global horizontal irradiance</td></tr>
+      <tr><td>HVAC</td><td>heating, ventilation and air-conditioning</td></tr>
+      <tr><td>ISO</td><td>International Organization for Standardization</td></tr>
+      <tr><td>MRT</td><td>mean radiant temperature</td></tr>
+      <tr><td>OA</td><td>outdoor air</td></tr>
+      <tr><td>RA</td><td>return air</td></tr>
+      <tr><td>RH</td><td>relative humidity</td></tr>
+      <tr><td>RTS</td><td>radiant time series</td></tr>
+      <tr><td>SA</td><td>supply air</td></tr>
+      <tr><td>SCL</td><td>solar cooling load</td></tr>
+      <tr><td>SHGC</td><td>solar heat gain coefficient</td></tr>
+      <tr><td>TMY</td><td>typical meteorological year</td></tr>
+      <tr><td>WWR</td><td>window-to-wall ratio</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ================= SECTION 2 ================= -->
+<section id="s2">
+  <h2>2. Sol-air temperature</h2>
+  <p>Sections 3 and 4 set out the load hierarchy and the surface heat balance. This section isolates the most widely used simplification of that balance: the <strong>sol-air temperature</strong> — the equivalent outdoor air temperature that produces the same conduction heat flux through an opaque surface as the combined effect of the outdoor air temperature, the absorbed solar radiation and the longwave exchange with the sky and surroundings. It is the standard ASHRAE bridge between a solar irradiation field and a conduction load, and the quantity through which a morphology-driven irradiation map must pass before it can enter a conventional cooling-load calculation.</p>
+
+  <h3>2.1 What the sol-air temperature represents</h3>
+  <p>On the outside face of an opaque surface, four fluxes balance at every instant: absorbed shortwave radiation, net longwave exchange with the sky and surroundings, convection to the outdoor air, and conduction into the construction (Eq. 7). If the first three are combined into a single equivalent air temperature, the conduction flux can be written as a simple U-value equation driven by that temperature. The sol-air temperature is that equivalent temperature.</p>
+  <p>It is a <em>steady-state, lumped</em> construct. It replaces the full outside-face balance at one instant; it does not represent the thermal lag and attenuation of the construction, and it does not by itself give the cooling load. Those effects are handled separately by the cooling load temperature difference (CLTD) or by the conduction transfer functions of Section 4.6. The sol-air temperature is nonetheless the clearest single link between an incident irradiation map and the heat that would enter a wall or roof.</p>
+
+  <h3>2.2 The equation</h3>
+  <div class="eq">
+  $$T_{sa} = T_o + \frac{\alpha I_t}{h_o} - \frac{\varepsilon \Delta R}{h_o} \tag{1}$$
+  <span class="src"><b>Source:</b> ASHRAE Handbook—Fundamentals, Ch. 18, sol-air temperature. EnergyPlus does not use this simplification in its solution; it is used in ASHRAE design-load calculations and in the illustrative example in Section 9.</span>
+  </div>
+
+  <table>
+    <caption>Table 3. Terms of the sol-air temperature, Eq. (1).</caption>
+    <thead><tr><th style="width:110px">Symbol</th><th>Full name and meaning</th><th style="width:80px">Unit</th></tr></thead>
+    <tbody>
+      <tr><td>$T_{sa}$</td><td>sol-air temperature — equivalent outdoor temperature for conduction</td><td>°C</td></tr>
+      <tr><td>$T_o$</td><td>outdoor dry-bulb air temperature</td><td>°C</td></tr>
+      <tr><td>$\alpha$</td><td>solar absorptance of the surface</td><td>–</td></tr>
+      <tr><td>$I_t$</td><td>total solar irradiance incident on the surface</td><td>W/m²</td></tr>
+      <tr><td>$h_o$</td><td>exterior surface convection coefficient; about 17 W/m²K is used in ASHRAE design calculations</td><td>W/m²K</td></tr>
+      <tr><td>$\varepsilon$</td><td>longwave emissivity of the surface</td><td>–</td></tr>
+      <tr><td>$\Delta R$</td><td>longwave radiation correction — the net thermal-infrared loss per unit area at the outdoor air temperature, relative to a blackbody at that temperature; about 63 W/m² for horizontal surfaces and 0 for vertical surfaces</td><td>W/m²</td></tr>
+    </tbody>
+  </table>
+
+  <p>The first term is the outdoor air temperature. The second term is the solar increment: the absorbed irradiance divided by the exterior convection coefficient, which converts a radiant flux into an equivalent temperature rise. The third term is the longwave correction: the net loss to the sky, again divided by the convection coefficient. The two increments can be large. For a dark wall under 600 W/m², an absorptance of 0.6 and $h_o = 17$ W/m²K, the solar increment is about 21 K; a horizontal roof under 800 W/m² with an absorptance of 0.8 gains about 38 K before the longwave correction removes about 3 K.</p>
+
+  <p><strong>What $\Delta R$ actually is.</strong> It is not a temperature, and it is not the sky temperature. It is a <em>longwave radiation correction flux</em> in W/m²: the net thermal-infrared loss that the surface would experience, at the outdoor air temperature, through exchange with the sky, the ground and the surrounding surfaces. The sol-air temperature is obtained by writing the outside-face balance with this loss separated out:</p>
+
+  <p style="text-align:center">$q''_{cond} = \alpha I_t + h_o\,(T_o - T_s) - \varepsilon \Delta R$</p>
+
+  <p>and then defining $T_{sa}$ so that the right-hand side equals $h_o(T_{sa} - T_s)$. Rearranging gives Eq. (1). The sign convention is the key: a positive $\Delta R$ is a net longwave <em>loss</em>, so it is subtracted and lowers the sol-air temperature; a negative $\Delta R$ (a net gain) would raise it. Dividing by $h_o$ converts the radiative flux into the equivalent temperature drop — for the roof in Section 9, $\varepsilon = 0.9$, $\Delta R = 63$ W/m² and $h_o = 17$ W/m²K give $0.9 \times 63 / 17 \approx 3.3$ K.</p>
+
+  <p>The ASHRAE values follow from how much sky the surface sees. A horizontal roof sees mostly sky, which is colder than the air, so it is a net longwave loser and $\Delta R$ is positive — about 63 W/m² in the design tables. A vertical wall sees cold sky above and warm ground and buildings below; the two exchanges roughly cancel, so $\Delta R$ is taken as zero. The constant is a clear-sky design average, not a physical constant: it depends on sky temperature, humidity, cloud cover, emissivity and the view factors of the particular surface. EnergyPlus does not use $\Delta R$ at all — it computes the net longwave term explicitly with Eq. (11) and the sky temperature from Eq. (12), using each surface's actual view factors. For a morphology study this is the limitation to keep in mind: a single $\Delta R$ cannot distinguish an open roof from a roof surrounded by taller buildings, or a wall facing a narrow canyon from one facing open sky. Where sky-view factor varies across the study area, the explicit longwave calculation — or a view-factor-dependent $\Delta R$ — is more defensible than the constant.</p>
+
+  <p>Each term maps onto a driver in the surface balance. The absorptance $\alpha$ and the incident irradiance $I_t$ belong to the building and the urban geometry; $I_t$ is the quantity a morphology study can compute. The convection coefficient $h_o$ is where the wind enters: a stronger wind increases $h_o$, which reduces the solar increment but also increases the convective loss. The longwave correction $\Delta R$ is where the sky and the surroundings enter; it is about 63 W/m² for a horizontal surface with a clear sky view and effectively zero for a vertical surface, where the cold sky and the warmer ground cancel.</p>
+
+  <h3>2.3 Conduction from the sol-air temperature</h3>
+  <p>With the sol-air temperature, the steady-state conduction through an opaque surface is a simple U-value equation:</p>
+
+  <div class="eq">
+  $$q'' = U\left(T_{eq} - T_i\right) \tag{2}$$
+  <span class="src"><b>Source:</b> ASHRAE Handbook—Fundamentals, Ch. 18, general U-value conduction with an equivalent outdoor temperature; the transient version is the CLTD form of Eq. (32) or the CTF form of Eq. (16).</span>
+  </div>
+
+  <p>where $q''$ is the conduction heat flux (W/m²), $U$ is the thermal transmittance (W/m²K), $T_{eq}$ is the equivalent outdoor temperature (°C) and $T_i$ is the indoor air temperature (°C). For an opaque surface $T_{eq}$ is the sol-air temperature $T_{sa}$; for glazing conduction $T_{eq}$ is the outdoor air temperature, because the transmitted solar gain is accounted for separately through the solar heat gain coefficient (SHGC). This is the equation used in the illustrative example of Section 9 to turn wall and roof irradiation into conduction gains.</p>
+
+  <h3>2.4 What the simplification hides</h3>
+  <ul class="tight">
+    <li><strong>Thermal mass.</strong> The sol-air temperature is applied at an instant; it does not delay or attenuate the conduction. The CLTD method folds the lag into a tabulated temperature difference (Section 6.3), and EnergyPlus solves the full transient conduction with conduction transfer functions (Eq. 16).</li>
+    <li><strong>Surface temperature feedback.</strong> The convection and longwave terms depend on the surface temperature, which depends on the conduction. Eq. (1) evaluates them at the air temperature and a fixed $h_o$; the full surface balance solves them simultaneously (Section 4).</li>
+    <li><strong>Wind variability.</strong> A single $h_o$ represents an average wind condition. In reality $h_o$ varies with wind speed, orientation and height (Eqs. 13 and 14), and a sheltered façade and an exposed one can differ substantially.</li>
+    <li><strong>Sky and surroundings.</strong> The single $\Delta R$ value is a climatological average. A surface facing a narrow canyon sees a different sky and ground fraction from one facing open sky, and Eq. (1) does not resolve that difference explicitly.</li>
+  </ul>
+
+  <div class="note"><strong>How to use it in this study.</strong> The sol-air temperature is the natural bridge between the envelope irradiation computed from urban geometry and a conventional cooling-load calculation: compute $I_t$ on each surface, apply Eq. (1) with an assumed $h_o$, and pass $T_{sa}$ into Eq. (2) or the CLTD form of Section 6.3. For a full annual or peak calculation, however, the transient methods of Sections 4.6 and 6 are preferred, because the steady-state form overstates the instantaneous conduction when the construction is heavy.</div>
+</section>
+
+<!-- ================= SECTION 3 ================= -->
+<section id="s3">
+  <h2>3. Space heat gain, space cooling load and coil load</h2>
+  <p>These three quantities are frequently conflated in practice, yet they are different and must not be added together. The definitions below follow <em>ASHRAE Handbook—Fundamentals</em>, Chapter 18, and are applied identically in Chapter 17 for residential buildings.</p>
+
+  <h3>3.1 The three quantities defined</h3>
+  <dl class="defs">
+    <dt>Space heat gain</dt>
+    <dd>The instantaneous rate at which heat enters the space from all sources: solar radiation transmitted through fenestration, heat conducted through the envelope, heat from people, lighting and equipment, and heat carried by infiltration or ventilation air. The gain is split into a <strong>radiant</strong> part, which is absorbed by surfaces, and a <strong>convective</strong> part, which enters the air immediately; both are split into <strong>sensible</strong> and <strong>latent</strong> components. <span class="src">ASHRAE Fundamentals, Ch. 18, space heat gain.</span></dd>
+    <dt>Space cooling load</dt>
+    <dd>The rate at which heat must be removed from the space to hold the space air at a constant temperature at a given time. It is <strong>not</strong> equal to the instantaneous heat gain: radiant gains are first absorbed by the building structure and furnishings and are released to the air later, so the load is a delayed and attenuated version of the gain. <span class="src">ASHRAE Fundamentals, Ch. 18, space cooling load.</span></dd>
+    <dt>Coil load</dt>
+    <dd>The rate at which the cooling coil removes heat from the air stream passing over it. For the system serving a space it equals the space cooling load plus the outdoor-air load plus fan heat, and plus duct gain where the ducts run outside the conditioned envelope. <span class="src">ASHRAE Fundamentals, Ch. 18, coil load.</span></dd>
+    <dt>Cooling electricity</dt>
+    <dd>The coil load divided by the coefficient of performance, plus auxiliary power for fans, pumps and controls. This is the quantity that appears on a meter; it is one step further removed from the heat gain. <span class="src">Definition of COP; ASHRAE Fundamentals, Ch. 2 and Ch. 18.</span></dd>
+  </dl>
+
+  <h3>3.2 Why heat gain and cooling load differ</h3>
+  <p>Only the convective part of a heat gain becomes load in the same hour. The radiant part is distributed over the zone surfaces, absorbed, and released with a delay that depends on the construction mass. The standard design-load representation of this effect is the <strong>radiant time series</strong> (RTS) convolution:</p>
+
+  <div class="eq">
+  $$Q_{\text{load}}(\theta) = Q_{\text{conv}}(\theta) + \sum_{k=0}^{23} r_k \, Q_{\text{rad}}(\theta - k) \tag{3}$$
+  <span class="src"><b>Source:</b> ASHRAE Handbook—Fundamentals, Ch. 18, Radiant Time Series (RTS) Method. General convolution form; symbols adapted to this note.</span>
+  </div>
+
+  <table>
+    <caption>Table 4. Terms of the radiant time series, Eq. (3).</caption>
+    <thead><tr><th style="width:120px">Symbol</th><th>Full name and meaning</th><th style="width:90px">Unit</th></tr></thead>
+    <tbody>
+      <tr><td>$Q_{\text{load}}(\theta)$</td><td>space cooling load in hour $\theta$</td><td>W</td></tr>
+      <tr><td>$Q_{\text{conv}}(\theta)$</td><td>convective part of the space heat gain in hour $\theta$, which becomes load immediately</td><td>W</td></tr>
+      <tr><td>$r_k$</td><td>radiant time factor for a lag of $k$ hours; tabulated by construction weight</td><td>–</td></tr>
+      <tr><td>$Q_{\text{rad}}(\theta-k)$</td><td>radiant part of the space heat gain $k$ hours before hour $\theta$</td><td>W</td></tr>
+      <tr><td>$\theta$</td><td>hour of the day</td><td>h</td></tr>
+    </tbody>
+  </table>
+
+  <p>For example, solar radiation transmitted through a west window peaks in the late afternoon, but the radiant part of that gain is released from the floor and walls over the following hours; the cooling load peaks later and is lower than the instantaneous gain. A lightweight construction has small $r_k$ values and a short lag; a heavyweight construction has larger values and a longer lag.</p>
+
+  <h3>3.3 Coil load</h3>
+  <p>The coil does not see the space directly. It sees the air stream — recirculated room air, outdoor air, or a mixture — and it must remove both the space load carried by that air and the enthalpy difference introduced by the outdoor-air fraction and the fan:</p>
+
+  <div class="eq">
+  $$Q_{\text{coil}} = Q_{\text{space}} + Q_{\text{OA}} + Q_{\text{fan}} \tag{4}$$
+  <span class="src"><b>Source:</b> ASHRAE Handbook—Fundamentals, Ch. 18, coil load definition (outdoor-air load and fan heat added to the space cooling load).</span>
+  </div>
+
+  <table>
+    <caption>Table 5. Terms of the coil load, Eq. (4).</caption>
+    <thead><tr><th style="width:120px">Symbol</th><th>Full name and meaning</th><th style="width:90px">Unit</th></tr></thead>
+    <tbody>
+      <tr><td>$Q_{\text{coil}}$</td><td>cooling coil load — heat removed at the coil</td><td>W</td></tr>
+      <tr><td>$Q_{\text{space}}$</td><td>space cooling load — heat removed from the conditioned space</td><td>W</td></tr>
+      <tr><td>$Q_{\text{OA}}$</td><td>outdoor-air load — enthalpy difference between outdoor air and return air, for the outdoor-air flow rate</td><td>W</td></tr>
+      <tr><td>$Q_{\text{fan}}$</td><td>fan heat — electrical power of the supply fan that is added to the air stream</td><td>W</td></tr>
+    </tbody>
+  </table>
+
+  <p>In a residential split system with no mechanical outdoor-air supply, $Q_{\text{OA}}$ is zero and infiltration is already contained in the space load; the identity still holds, with the coil seeing recirculated room air. In a central air-handling unit, $Q_{\text{OA}}$ is the enthalpy difference carried by the outdoor-air fraction, and it can be a large part of the total.</p>
+
+  <p>The same coil load can be written as an enthalpy difference across the coil, which is how both ASHRAE and EnergyPlus evaluate it:</p>
+  <div class="eq">
+  $$Q_{\text{coil}} = \dot m_{\text{air}} \left( h_{\text{in}} - h_{\text{supply}} \right) \tag{5}$$
+  <span class="src"><b>Source:</b> ASHRAE Handbook—Fundamentals, Ch. 18, psychrometric coil energy balance; implemented in the EnergyPlus coil models (<em>Coil:Cooling:Water</em>, <em>Coil:Cooling:DX:*</em>).</span>
+  </div>
+
+  <table>
+    <caption>Table 6. Terms of the coil enthalpy balance, Eq. (5).</caption>
+    <thead><tr><th style="width:120px">Symbol</th><th>Full name and meaning</th><th style="width:90px">Unit</th></tr></thead>
+    <tbody>
+      <tr><td>$\dot m_{\text{air}}$</td><td>mass flow rate of air through the coil</td><td>kg/s</td></tr>
+      <tr><td>$h_{\text{in}}$</td><td>specific enthalpy of the air entering the coil — moist air, per kilogram of dry air</td><td>J/kg</td></tr>
+      <tr><td>$h_{\text{supply}}$</td><td>specific enthalpy of the air leaving the coil, i.e. the supply air</td><td>J/kg</td></tr>
+    </tbody>
+  </table>
+
+  <p>Because $h_{\text{in}}$ and $h_{\text{supply}}$ are moist-air enthalpies, Eq. (5) carries both the sensible and the latent load. In Hong Kong the latent share is large: outdoor air at 33 °C and high humidity carries a substantial enthalpy difference even when its temperature is only a few kelvin above the room.</p>
+
+  <h3>3.4 From coil load to electricity</h3>
+
+  <div class="eq">
+  $$P_{\text{el}} = \frac{Q_{\text{coil}}}{COP} + P_{\text{aux}} \tag{6}$$
+  <span class="src"><b>Source:</b> definition of the coefficient of performance; ASHRAE Handbook—Fundamentals, Ch. 2 (refrigeration cycles) and Ch. 18 (system energy).</span>
+  </div>
+
+  <table>
+    <caption>Table 7. Terms of the electricity conversion, Eq. (6).</caption>
+    <thead><tr><th style="width:120px">Symbol</th><th>Full name and meaning</th><th style="width:90px">Unit</th></tr></thead>
+    <tbody>
+      <tr><td>$P_{\text{el}}$</td><td>electrical power demand of the cooling system</td><td>W</td></tr>
+      <tr><td>$COP$</td><td>coefficient of performance — cooling delivered per unit of electrical energy, at the operating condition</td><td>–</td></tr>
+      <tr><td>$P_{\text{aux}}$</td><td>auxiliary power — fans, pumps, controls, and other system ancillaries not already counted in $Q_{\text{fan}}$</td><td>W</td></tr>
+    </tbody>
+  </table>
+
+  <h3>3.5 Residential and nonresidential treatments</h3>
+  <p>ASHRAE splits the subject into two chapters because the load mix and the accepted calculation procedure differ, not because the physics differs. Both chapters use the definitions in Section 3.1; the two differ in the calculation method and in the default assumptions about internal gains, ventilation and operation.</p>
+
+  <table>
+    <caption>Table 8. Residential versus nonresidential load calculation, following ASHRAE Fundamentals Ch. 17 and Ch. 18.</caption>
+    <thead><tr><th style="width:170px">Aspect</th><th>Residential (Ch. 17)</th><th>Nonresidential (Ch. 18)</th></tr></thead>
+    <tbody>
+      <tr><td>Principal method</td><td>CLTD/SCL/CLF tabulated method; the RTS method may also be used</td><td>Radiant time series (RTS) method with 24 hourly radiant time factors</td></tr>
+      <tr><td>Internal gains</td><td>occupants, cooking, appliances, lighting; lower density</td><td>occupants, lighting, plug loads and equipment; higher density and strongly scheduled</td></tr>
+      <tr><td>Ventilation</td><td>ASHRAE Standard 62.2; infiltration is often the dominant air exchange</td><td>ASHRAE Standard 62.1; mechanical outdoor-air supply is explicit in the coil load</td></tr>
+      <tr><td>Envelope</td><td>walls, roof and windows; attic and crawlspace effects; duct systems in unconditioned attics</td><td>curtain walls, higher window-to-wall ratio, solar-dominated perimeter zones</td></tr>
+      <tr><td>Occupancy pattern</td><td>often continuous or part-time, with distinct weekday and weekend patterns</td><td>scheduled occupancy, with unoccupied setback and morning pull-down</td></tr>
+      <tr><td>Dominant load</td><td>envelope conduction and solar, plus latent from occupants and cooking</td><td>solar, internal gains and outdoor-air load; high latent share in humid climates</td></tr>
+      <tr><td>Special effects</td><td>duct gain and leakage, attic radiation, crawlspace coupling</td><td>zone diversity, plenum heat, economizer and fan energy</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note"><strong>What this means for a morphology study.</strong> The hierarchy space heat gain → space cooling load → coil load → electricity is a chain of conversions. A solar proxy computed from urban geometry sits at the top of the chain. Each later step adds assumptions that are independent of morphology, so a constant ratio can absorb them only if the study is explicit about which step the ratio represents.</div>
+
+  <h3>3.6 The hierarchy in one view</h3>
+  <div class="flow">incident solar radiation on the envelope
+      │   optical and geometric conversion
+      ▼
+space heat gain  ── radiant / convective split ── thermal storage
+      │
+      ▼
+space cooling load  (delayed, attenuated)
+      │   + outdoor-air load + fan heat (+ duct gain)
+      ▼
+coil load
+      │   ÷ COP (+ auxiliaries)
+      ▼
+electricity</div>
+</section>
+
+<!-- ================= SECTION 4 ================= -->
+<section id="s4">
+  <h2>4. The surface heat balance</h2>
+  <p>The surface heat balance is the physical core of the calculation. Every exterior surface exchanges heat with the sun, the sky, the ground, the surrounding air and the construction behind it; every interior surface exchanges heat with the other surfaces, the room air and any solar or internal radiation that reaches it. EnergyPlus solves this balance at both faces of every surface at every timestep. The equations in this section are from the <em>EnergyPlus 26.1 Engineering Reference</em>; the ASHRAE design-load equivalents are given in Sections 2 and 6.</p>
+
+  <h3>4.1 The outside face</h3>
+  <p>The heat balance on the outside face of an exterior surface is:</p>
+
+  <div class="eq">
+  $$q''_{\alpha,sol} + q''_{LW} + q''_{conv} - q''_{ko} = 0 \tag{7}$$
+  <span class="src"><b>Source:</b> EnergyPlus 26.1 Engineering Reference, Eq. (3.56), Section 3.5, page 89.</span>
+  </div>
+
+  <table>
+    <caption>Table 9. Terms of the outside-face heat balance, Eq. (7).</caption>
+    <thead><tr><th style="width:110px">Symbol</th><th>Full name and meaning</th><th style="width:80px">Unit</th></tr></thead>
+    <tbody>
+      <tr><td>$q''_{\alpha,sol}$</td><td>absorbed direct and diffuse shortwave (solar) radiation heat flux</td><td>W/m²</td></tr>
+      <tr><td>$q''_{LW}$</td><td>net longwave (thermal infrared) radiation flux exchanged with the sky, ground, air and surrounding surfaces</td><td>W/m²</td></tr>
+      <tr><td>$q''_{conv}$</td><td>convective heat flux exchanged with the outside air</td><td>W/m²</td></tr>
+      <tr><td>$q''_{ko}$</td><td>conduction heat flux into the construction, taken positive from outside to inside</td><td>W/m²</td></tr>
+    </tbody>
+  </table>
+
+  <p>All terms are positive when the flux is into the face, except the conduction term, which is positive in the direction from outside to inside. The equation states that the absorbed solar energy plus the net longwave gain plus the convective gain must be conducted into the wall: there is no heat storage at the face itself.</p>
+
+  <h3>4.2 Absorbed solar radiation</h3>
+  <p>The absorbed shortwave flux is the incident irradiance multiplied by the surface solar absorptance, with the direct beam reduced by the sunlit fraction and the diffuse components weighted by their view factors:</p>
+
+  <div class="eq">
+  $$q''_{\alpha,sol} = \alpha \left( I_b \cos\theta \, \frac{A_{\text{sun}}}{A} + I_d F_{ss} + I_g F_{sg} \right) \tag{8}$$
+  <span class="src"><b>Source:</b> EnergyPlus 26.1 Engineering Reference, Eq. (5.70), Section 5.4.7, page 228. Symbols adapted: $A_{\text{sun}}/A$ is the sunlit fraction $\frac{S_s}{S}$ in the original.</span>
+  </div>
+
+  <table>
+    <caption>Table 10. Terms of the absorbed solar flux, Eq. (8).</caption>
+    <thead><tr><th style="width:110px">Symbol</th><th>Full name and meaning</th><th style="width:80px">Unit</th></tr></thead>
+    <tbody>
+      <tr><td>$\alpha$</td><td>solar absorptance of the exterior surface</td><td>–</td></tr>
+      <tr><td>$I_b$</td><td>beam (direct) normal irradiance — the direct solar component on a plane normal to the sun</td><td>W/m²</td></tr>
+      <tr><td>$\theta$</td><td>angle of incidence between the sun's rays and the surface normal</td><td>rad</td></tr>
+      <tr><td>$A_{\text{sun}}/A$</td><td>sunlit fraction — the shaded part of the surface is excluded</td><td>–</td></tr>
+      <tr><td>$I_d$</td><td>diffuse horizontal irradiance — the sky-diffuse component on a horizontal plane</td><td>W/m²</td></tr>
+      <tr><td>$F_{ss}$</td><td>view factor (angle factor) between the surface and the sky</td><td>–</td></tr>
+      <tr><td>$I_g$</td><td>ground-reflected solar irradiance</td><td>W/m²</td></tr>
+      <tr><td>$F_{sg}$</td><td>view factor between the surface and the ground</td><td>–</td></tr>
+    </tbody>
+  </table>
+
+  <p>For an unshaded, untilted surface the geometric view factors are $F_{ss} = (1+\cos S)/2$ and $F_{sg} = (1-\cos S)/2$, where $S$ is the surface tilt from the horizontal. Shading modifies $F_{ss}$ through the sky radiance distribution; the shaded sunlit fraction is computed by the shadow algorithm.</p>
+
+  <h3>4.3 Sky diffuse and ground reflection</h3>
+  <p>EnergyPlus does not treat the sky as isotropic. It uses the Perez anisotropic model, in which the sky diffuse irradiance on a tilted surface is the sum of a circumsolar part, an isotropic dome part and a horizon-brightening part:</p>
+
+  <div class="eq">
+  $$I_{sky} = I_d \left[ \frac{a}{b} F_1 + \frac{1+\cos S}{2}\left(1-F_1\right) + F_2 \sin S \right] \tag{9}$$
+  <span class="src"><b>Source:</b> EnergyPlus 26.1 Engineering Reference, Eqs. (5.16)–(5.20), Section 5.3.1, pages 208–209. The diffuse horizontal irradiance is denoted $I_h$ there and $I_d$ in this note.</span>
+  </div>
+
+  <p>where $S$ is the surface tilt from the horizontal (rad); $a = \max(0,\cos\theta)$; $b = \max(0.087,\cos\theta_z)$ with $\theta_z$ the solar zenith angle; and $F_1$ and $F_2$ are the circumsolar and horizon brightening coefficients. Both coefficients are functions of the sky clearness $\varepsilon$ and the sky brightness $\Delta$, tabulated by Perez et al. (1990). The ground-reflected component is treated as isotropic:</p>
+
+  <div class="eq">
+  $$I_g = G \, \rho_g \, \frac{1-\cos S}{2} \tag{10}$$
+  <span class="src"><b>Source:</b> EnergyPlus 26.1 Engineering Reference, Section 5.4.10 (Ground Reflectances), and Section 5.4.7 for the ground-reflected term; ASHRAE Handbook—Fundamentals, Ch. 15 (Fenestration), tilted-surface components.</span>
+  </div>
+
+  <table>
+    <caption>Table 11. Terms of the ground-reflected flux, Eq. (10).</caption>
+    <thead><tr><th style="width:110px">Symbol</th><th>Full name and meaning</th><th style="width:80px">Unit</th></tr></thead>
+    <tbody>
+      <tr><td>$G$</td><td>global horizontal irradiance — beam plus diffuse on a horizontal plane</td><td>W/m²</td></tr>
+      <tr><td>$\rho_g$</td><td>ground solar reflectance (albedo), set by <em>Site:GroundReflectance</em> or its snow modifier</td><td>–</td></tr>
+      <tr><td>$S$</td><td>surface tilt from the horizontal</td><td>rad</td></tr>
+    </tbody>
+  </table>
+
+  <h3>4.4 Longwave exchange and sky temperature</h3>
+  <p>The net longwave flux is a grey-surface exchange among the surface, the ground, the sky, the air and any surrounding surfaces:</p>
+
+  <div class="eq">
+  $$q''_{LW} = \varepsilon\sigma\left[ F_{gnd}\left(T_{gnd}^4 - T_{surf}^4\right) + F_{sky}\left(T_{sky}^4 - T_{surf}^4\right) + F_{air}\left(T_{air}^4 - T_{surf}^4\right) + F_{srd}\left(T_{srd}^4 - T_{surf}^4\right) \right] \tag{11}$$
+  <span class="src"><b>Source:</b> EnergyPlus 26.1 Engineering Reference, Eq. (3.58), Section 3.5.2, pages 91–92. The equation assumes grey, diffuse surfaces with $\alpha = \varepsilon$ in the longwave band and view factors summing to one.</span>
+  </div>
+
+  <table>
+    <caption>Table 12. Terms of the longwave balance, Eq. (11).</caption>
+    <thead><tr><th style="width:110px">Symbol</th><th>Full name and meaning</th><th style="width:80px">Unit</th></tr></thead>
+    <tbody>
+      <tr><td>$\varepsilon$</td><td>longwave emissivity of the exterior surface</td><td>–</td></tr>
+      <tr><td>$T_{surf}$</td><td>absolute temperature of the exterior surface</td><td>K</td></tr>
+      <tr><td>$T_{gnd}$</td><td>absolute temperature of the environmental ground surface</td><td>K</td></tr>
+      <tr><td>$T_{sky}$</td><td>effective sky temperature — the temperature a black body would need to emit the observed downward infrared radiation</td><td>K</td></tr>
+      <tr><td>$T_{air}$</td><td>absolute outside air temperature</td><td>K</td></tr>
+      <tr><td>$T_{srd}$</td><td>average absolute temperature of surrounding surfaces</td><td>K</td></tr>
+      <tr><td>$F_{gnd}, F_{sky}, F_{air}, F_{srd}$</td><td>view factors of the surface to the ground, sky, air and surrounding surfaces; they sum to one</td><td>–</td></tr>
+    </tbody>
+  </table>
+
+  <p>The sky temperature is not measured directly in most weather files. EnergyPlus derives it from the horizontal infrared radiation intensity reported in the weather file:</p>
+
+  <div class="eq">
+  $$T_{sky} = \left( \frac{IR_H}{\sigma} \right)^{1/4} - 273.15 \tag{12}$$
+  <span class="src"><b>Source:</b> EnergyPlus 26.1 Engineering Reference, Eq. (5.5), Section 5.1.3, page 201. Alternative sky-temperature models can be selected with <em>WeatherProperty:SkyTemperature</em> (Clark–Allen, Brunt, Idso, Berdahl–Martin, or a schedule).</span>
+  </div>
+
+  <p>where $IR_H$ is the horizontal infrared radiation intensity from the sky (W/m²) and $\sigma$ is the Stefan–Boltzmann constant. The subtraction of 273.15 converts kelvin to degrees Celsius; the equation as printed in the Engineering Reference returns $T_{sky}$ in °C.</p>
+
+  <h3>4.5 Convection and wind</h3>
+  <p>Convective exchange with the outside air uses the standard film formulation:</p>
+
+  <div class="eq">
+  $$q''_{conv} = h_{c,ext}\left(T_{surf} - T_{air}\right) \tag{13}$$
+  <span class="src"><b>Source:</b> EnergyPlus 26.1 Engineering Reference, Eq. (3.85), Section 3.5.5, page 98.</span>
+  </div>
+
+  <p>where $h_{c,ext}$ is the exterior surface convection coefficient (W/m²K), $T_{surf}$ is the exterior surface temperature (°C) and $T_{air}$ is the local outside air temperature (°C). The coefficient is where the wind enters the surface balance. EnergyPlus offers several correlations, selected with <em>SurfaceConvectionAlgorithm:Outside</em>: <em>DOE-2</em> (the default), <em>TARP</em>, <em>MoWiTT</em>, <em>SimpleCombined</em> and <em>AdaptiveConvectionAlgorithm</em>. <em>SimpleCombined</em> returns a coefficient that already includes radiation, so it must not be combined with a separate longwave calculation.</p>
+
+  <p>The wind speed used in these correlations is not the weather-file value at 10 m; it is extrapolated to the height of the surface centroid with a power-law profile:</p>
+
+  <div class="eq">
+  $$V_z = V_{met}\left( \frac{\delta_{met}}{z_{met}} \right)^{\alpha_{met}} \left( \frac{z}{\delta} \right)^{\alpha} \tag{14}$$
+  <span class="src"><b>Source:</b> EnergyPlus 26.1 Engineering Reference, Eq. (3.84), Section 3.5.4.2, page 97; profile coefficients from ASHRAE Handbook—Fundamentals, Ch. 16 (Ventilation and Infiltration).</span>
+  </div>
+
+  <table>
+    <caption>Table 13. Terms of the wind-speed profile, Eq. (14).</caption>
+    <thead><tr><th style="width:110px">Symbol</th><th>Full name and meaning</th><th style="width:80px">Unit</th></tr></thead>
+    <tbody>
+      <tr><td>$V_z$</td><td>wind speed at height $z$ above ground</td><td>m/s</td></tr>
+      <tr><td>$V_{met}$</td><td>wind speed measured at the meteorological station</td><td>m/s</td></tr>
+      <tr><td>$z$</td><td>height above ground of the surface centroid</td><td>m</td></tr>
+      <tr><td>$z_{met}$</td><td>height above ground of the wind sensor at the meteorological station; 10 m by default</td><td>m</td></tr>
+      <tr><td>$\alpha, \delta$</td><td>wind speed profile exponent and boundary layer thickness at the site</td><td>–, m</td></tr>
+      <tr><td>$\alpha_{met}, \delta_{met}$</td><td>wind speed profile exponent and boundary layer thickness at the meteorological station; 0.14 and 270 m by default</td><td>–, m</td></tr>
+    </tbody>
+  </table>
+
+  <p>The site exponents follow the <em>Terrain</em> field of the <em>Building</em> object or, if present, the <em>Site:HeightVariation</em> object: flat open country 0.14 and 270 m; rough wooded country 0.22 and 370 m; towns and cities 0.33 and 460 m; ocean 0.10 and 210 m. The meteorological-station values are overridden with <em>Site:WeatherStation</em>. Air temperature is also adjusted with height, using the U.S. Standard Atmosphere:</p>
+
+  <div class="eq">
+  $$T_z = T_b + L\left(H_z - H_b\right), \qquad H_z = \frac{E z}{E + z} \tag{15}$$
+  <span class="src"><b>Source:</b> EnergyPlus 26.1 Engineering Reference, Eqs. (3.81)–(3.84), Section 3.5.4.1, pages 96–97.</span>
+  </div>
+
+  <p>where $T_z$ is the air temperature at height $z$ (°C), $T_b$ is the air temperature at the base of the layer (ground level for the troposphere, °C), $L = -0.0065$ K/m is the tropospheric temperature gradient, $H_z$ is the geopotential altitude (m), $H_b = 0$ for the troposphere, $E = 6{,}356$ km is the radius of the Earth and $z$ is the height above ground (m). The base temperature $T_b$ is obtained by inverting this relation at the weather-station sensor height, 1.5 m by default.</p>
+
+  <h3>4.6 Conduction through the construction</h3>
+  <p>The conduction flux into the construction is not a simple steady-state $U\Delta T$; it is a transient response to the temperature history of both faces. EnergyPlus represents it with conduction transfer functions (CTFs), solved by the state-space method. The outside-face flux is:</p>
+
+  <div class="eq">
+  $$q''_{ko}(t) = -Y_o T_{i,t} - \sum_{j=1}^{nz} Y_j T_{i,t-j\delta} + X_o T_{o,t} + \sum_{j=1}^{nz} X_j T_{o,t-j\delta} + \sum_{j=1}^{nq} \Phi_j \, q''_{ko,t-j\delta} \tag{16}$$
+  <span class="src"><b>Source:</b> EnergyPlus 26.1 Engineering Reference, Eq. (3.3), Section 3.1.1, page 63; coefficients computed by the state-space method in Section 3.1.2.</span>
+  </div>
+
+  <table>
+    <caption>Table 14. Terms of the conduction transfer function, Eq. (16).</caption>
+    <thead><tr><th style="width:110px">Symbol</th><th>Full name and meaning</th><th style="width:80px">Unit</th></tr></thead>
+    <tbody>
+      <tr><td>$q''_{ko}(t)$</td><td>conduction heat flux at the outside face at the current time $t$</td><td>W/m²</td></tr>
+      <tr><td>$T_{i}, T_{o}$</td><td>inside and outside face temperatures</td><td>°C</td></tr>
+      <tr><td>$X_j$</td><td>outside CTF coefficient of order $j$</td><td>–</td></tr>
+      <tr><td>$Y_j$</td><td>cross CTF coefficient of order $j$</td><td>–</td></tr>
+      <tr><td>$\Phi_j$</td><td>flux CTF coefficient of order $j$</td><td>–</td></tr>
+      <tr><td>$\delta$</td><td>simulation timestep</td><td>s</td></tr>
+      <tr><td>$nz, nq$</td><td>orders of the temperature and flux series</td><td>–</td></tr>
+    </tbody>
+  </table>
+
+  <p>The subscripts after the comma indicate the time lag in timesteps: $T_{i,t-j\delta}$ is the inside face temperature $j$ timesteps before the current time. The coefficients are constants for a given construction, so the thermal mass of the wall or roof is represented without solving for internal temperatures. The ASHRAE design-load equivalent of this equation is the sol-air temperature combined with the cooling load temperature difference or the RTS method, described in Sections 2 and 6.</p>
+
+  <h3>4.7 The inside face</h3>
+  <p>The inside face of a surface exchanges heat by longwave radiation with the other surfaces in the enclosure, by convection with the zone air, and by conduction from the construction; it also absorbs any shortwave radiation that reaches it. The balance is:</p>
+
+  <div class="eq">
+  $$q''_{LWX} + q''_{SW} + q''_{LWS} + q''_{ki} + q''_{sol} + q''_{conv} = 0 \tag{17}$$
+  <span class="src"><b>Source:</b> EnergyPlus 26.1 Engineering Reference, Eq. (3.107), Section 3.6, page 109.</span>
+  </div>
+
+  <table>
+    <caption>Table 15. Terms of the inside-face heat balance, Eq. (17).</caption>
+    <thead><tr><th style="width:110px">Symbol</th><th>Full name and meaning</th><th style="width:80px">Unit</th></tr></thead>
+    <tbody>
+      <tr><td>$q''_{LWX}$</td><td>net longwave radiant exchange flux between surfaces in the zone or enclosure</td><td>W/m²</td></tr>
+      <tr><td>$q''_{SW}$</td><td>net shortwave radiation flux to the surface from lights</td><td>W/m²</td></tr>
+      <tr><td>$q''_{LWS}$</td><td>longwave radiation flux from equipment in the zone</td><td>W/m²</td></tr>
+      <tr><td>$q''_{ki}$</td><td>conduction flux through the wall to the inside face</td><td>W/m²</td></tr>
+      <tr><td>$q''_{sol}$</td><td>transmitted solar radiation flux absorbed at the surface</td><td>W/m²</td></tr>
+      <tr><td>$q''_{conv}$</td><td>convective heat flux to the zone air</td><td>W/m²</td></tr>
+    </tbody>
+  </table>
+
+  <p>The convective term uses the interior convection coefficient:</p>
+
+  <div class="eq">
+  $$q''_{conv} = h_c\left(T_s - T_a\right) \tag{18}$$
+  <span class="src"><b>Source:</b> EnergyPlus 26.1 Engineering Reference, Eq. (3.113), Section 3.6.2.3, page 114.</span>
+  </div>
+
+  <p>where $h_c$ is the interior surface convection coefficient (W/m²K), $T_s$ is the surface temperature (°C) and $T_a$ is the zone air temperature (°C). The interior coefficient is selected with <em>SurfaceConvectionAlgorithm:Inside</em> — <em>TARP</em> is the default, with <em>Simple</em>, <em>CeilingDiffuser</em>, <em>AdaptiveConvectionAlgorithm</em> and <em>ASTMC1340</em> as alternatives. The longwave exchange is solved with the ScriptF or CarrollMRT algorithm; the room air is treated as transparent to longwave radiation, which is what permits the radiant and convective parts to be separated.</p>
+
+  <h3>4.8 Windows</h3>
+  <p>A window is not a single surface but a stack of glass layers, gas gaps and shading layers, each with its own face temperatures. For a double-glazed unit there are four glass faces and four heat balance equations; the outside face of the first layer and the inside face of the last layer are:</p>
+
+  <div class="eq">
+  $$E_o \varepsilon_1 - \varepsilon_1 \sigma \theta_1^4 + k_1\left(\theta_2 - \theta_1\right) + h_o\left(T_o - \theta_1\right) + S_1 = 0 \tag{19}$$
+  $$E_i \varepsilon_4 - \varepsilon_4 \sigma \theta_4^4 + k_2\left(\theta_3 - \theta_4\right) + h_i\left(T_i - \theta_4\right) + S_4 = 0 \tag{20}$$
+  <span class="src"><b>Source:</b> EnergyPlus 26.1 Engineering Reference, Eqs. (7.434)–(7.437), Section 7.8.1, page 379. Equations (19) and (20) are the first and last of the four; the two gap-face equations are Eqs. (7.435)–(7.436).</span>
+  </div>
+
+  <p>where $E_o$ and $E_i$ are the longwave irradiation incident on the outside and inside faces (W/m²); $\varepsilon_1$ and $\varepsilon_4$ are the emissivities of the outside face of layer 1 and the inside face of layer 2; $\theta_1$ to $\theta_4$ are the glass face temperatures (K in the Stefan–Boltzmann term); $k_1$ and $k_2$ are the conductance of the glass layers (W/m²K) and of the gas gap; $h_o$ and $h_i$ are the exterior and interior convection coefficients (W/m²K); $T_o$ and $T_i$ are the outside and inside air temperatures; and $S_1$ and $S_4$ are the shortwave radiation absorbed on those faces (W/m²).</p>
+
+  <p>The absorbed shortwave radiation on each face is calculated from the incident beam, diffuse and interior shortwave radiation:</p>
+
+  <div class="eq">
+  $$S_{2j-1} = S_{2j} = \frac{1}{2}\left[ I_{bm}^{ext}\cos\phi \, A_j f_j(\phi) + I_{dif}^{ext} A_j^{f,dif} + I_{sw}^{int} A_j^{b,dif} \right] \tag{21}$$
+  <span class="src"><b>Source:</b> EnergyPlus 26.1 Engineering Reference, Eq. (7.438), Section 7.8.1.1, page 379.</span>
+  </div>
+
+  <p>where $S_{2j-1}$ and $S_{2j}$ are the radiation absorbed on the two faces of glass layer $j$ (W/m²), $I_{bm}^{ext}$ is the exterior beam normal irradiance (W/m²), $\phi$ is the angle of incidence, $A_j f_j(\phi)$ is the angular absorptance of the layer, $I_{dif}^{ext}$ is the exterior diffuse irradiance incident on the glazing (W/m²), $A_j^{f,dif}$ is the diffuse front absorptance, $I_{sw}^{int}$ is the interior shortwave radiation from lights and reflected diffuse solar (W/m²), and $A_j^{b,dif}$ is the back diffuse absorptance.</p>
+
+  <p>For design calculations the window is usually represented by two indices: the thermal transmittance $U$ and the solar heat gain coefficient (SHGC). The SHGC combines the directly transmitted solar radiation and the fraction of the radiation absorbed in the glass that flows inward:</p>
+
+  <div class="eq">
+  $$\mathrm{SHGC} = \tau_{sol} + \sum_{\ell} \alpha_{\ell} f_{in,\ell} \tag{22}$$
+  <span class="src"><b>Source:</b> ASHRAE Handbook—Fundamentals, Ch. 15 (Fenestration); EnergyPlus 26.1 Engineering Reference, Section 7.7.4, pages 302–303 (definition and caveats). Notation adapted; the sum is over glass layers.</span>
+  </div>
+
+  <p>where $\tau_{sol}$ is the solar transmittance of the glazing system, $\alpha_{\ell}$ is the solar absorptance of layer $\ell$, and $f_{in,\ell}$ is the fraction of the radiation absorbed in that layer that flows inward. The transmitted solar gain is then, to design accuracy:</p>
+
+  <div class="eq">
+  $$Q_{\text{solar,win}} = A_{\text{win}} \cdot \mathrm{SHGC} \cdot I_t \tag{23}$$
+  <span class="src"><b>Source:</b> ASHRAE Handbook—Fundamentals, Ch. 15 and Ch. 18 (fenestration solar heat gain); EnergyPlus computes the transmitted beam and diffuse solar per window in the SolarShading module.</span>
+  </div>
+
+  <p>where $A_{\text{win}}$ is the window area (m²) and $I_t$ is the total solar irradiance incident on the window plane (W/m²). The SHGC is a function of the angle of incidence, so annual calculations should use an incidence-angle-weighted value or the full angular calculation; the constant-SHGC form is a design simplification.</p>
+
+  <div class="note"><strong>Why the surface balance matters for a morphology study.</strong> The two terms that a city-scale geometry model can supply are the incident irradiance $I_t$ (Eq. 8, via the sunlit fraction and the view factors) and the surface areas. Everything after that — absorptance, emissivity, U-value, window optics, convection coefficient — belongs to the building, not to the morphology. The surface balance is therefore the natural boundary between the two.</div>
+</section>
+
+<!-- ================= SECTION 5 ================= -->
+<section id="s5">
+  <h2>5. The zone air heat balance</h2>
+  <p>The zone air heat balance links the surface heat balances to the air system. It is solved for the zone air temperature at every timestep. A point that surprises many readers: <strong>there is no explicit solar term in this equation.</strong> Solar radiation enters through the surface temperatures $T_{si}$, which are themselves the result of the surface heat balances in Section 4.</p>
+
+  <h3>5.1 The balance</h3>
+
+  <div class="eq">
+  $$C_z \frac{dT_z}{dt} = \sum_{i=1}^{N_{sl}} \dot Q_i + \sum_{i=1}^{N_{surf}} h_i A_i \left(T_{si} - T_z\right) + \sum_{i=1}^{N_{zones}} \dot m_i c_p \left(T_{zi} - T_z\right) + \dot m_{inf} c_p \left(T_\infty - T_z\right) + \dot Q_{sys} \tag{24}$$
+  <span class="src"><b>Source:</b> EnergyPlus 26.1 Engineering Reference, Eq. (2.1), Section 2.1, pages 28–29.</span>
+  </div>
+
+  <table>
+    <caption>Table 16. Terms of the zone air heat balance, Eq. (24).</caption>
+    <thead><tr><th style="width:120px">Symbol</th><th>Full name and meaning</th><th style="width:80px">Unit</th></tr></thead>
+    <tbody>
+      <tr><td>$C_z$</td><td>thermal capacitance of the zone air, $C_z = \rho_{air} V_z c_p C_T$, with $V_z$ the zone air volume and $C_T$ a sensible heat capacity multiplier</td><td>J/K</td></tr>
+      <tr><td>$T_z$</td><td>zone air temperature</td><td>°C</td></tr>
+      <tr><td>$\dot Q_i$</td><td>convective internal gains from people, lights and equipment</td><td>W</td></tr>
+      <tr><td>$h_i A_i \left(T_{si} - T_z\right)$</td><td>convective heat transfer from each zone surface to the air, with $h_i$ the interior convection coefficient, $A_i$ the surface area and $T_{si}$ the surface temperature</td><td>W</td></tr>
+      <tr><td>$\dot m_i c_p \left(T_{zi} - T_z\right)$</td><td>heat transfer due to interzone air mixing, with $\dot m_i$ the mixing mass flow rate and $T_{zi}$ the source-zone temperature</td><td>W</td></tr>
+      <tr><td>$\dot m_{inf} c_p \left(T_\infty - T_z\right)$</td><td>heat transfer due to infiltration, with $\dot m_{inf}$ the infiltration mass flow rate and $T_\infty$ the outdoor air temperature</td><td>W</td></tr>
+      <tr><td>$\dot Q_{sys}$</td><td>air system output to the zone</td><td>W</td></tr>
+    </tbody>
+  </table>
+
+  <p>If the zone air capacitance is neglected, the system output required to hold the zone at a fixed temperature is obtained by setting the left-hand side to zero:</p>
+
+  <div class="eq">
+  $$-\dot Q_{sys} = \sum_{i=1}^{N_{sl}} \dot Q_i + \sum_{i=1}^{N_{surf}} h_i A_i \left(T_{si} - T_z\right) + \sum_{i=1}^{N_{zones}} \dot m_i c_p \left(T_{zi} - T_z\right) + \dot m_{inf} c_p \left(T_\infty - T_z\right) \tag{25}$$
+  <span class="src"><b>Source:</b> EnergyPlus 26.1 Engineering Reference, Eq. (2.2), Section 2.1. The sign convention is that $\dot Q_{sys}$ is positive when heat is added to the zone and negative when heat is removed.</span>
+  </div>
+
+  <p>Equation (25) is the zone-level cooling load: the system output required at the setpoint. It is the quantity that corresponds, in the ASHRAE hierarchy, to the space cooling load — before the outdoor-air load and fan heat are added at the coil.</p>
+
+  <h3>5.2 Internal gains</h3>
+  <p>Internal gains are split into convective, radiant and latent parts. The convective part appears directly in Eq. (24); the radiant part is distributed to the surfaces and enters through the surface balances; the latent part is carried by the air and must be removed by ventilation or by the coil.</p>
+
+  <div class="eq">
+  $$Q_{\text{int}} = Q_{\text{int,conv}} + Q_{\text{int,rad}} + Q_{\text{int,lat}} \tag{26}$$
+  <span class="src"><b>Source:</b> EnergyPlus 26.1 Engineering Reference, Section 17.1 (Zone Internal Gains), page 1328; fractions from ASHRAE Handbook—Fundamentals, Ch. 18, internal gain tables.</span>
+  </div>
+
+  <p>For people, EnergyPlus uses a polynomial fit to divide the metabolic rate into sensible and latent parts:</p>
+
+  <div class="eq">
+  $$\begin{aligned}
+  S = {} &amp; 6.461927 + 0.946892M + 0.0000255737M^2 + 7.139322T \\
+  &amp; - 0.0627909TM + 0.0000589172TM^2 - 0.198550T^2 \\
+  &amp; + 0.000940018T^2M - 0.00000149532T^2M^2
+  \end{aligned} \tag{27}$$
+  $$L = M - S \tag{28}$$
+  <span class="src"><b>Source:</b> EnergyPlus 26.1 Engineering Reference, Eqs. (17.5)–(17.6), Section 17.1.3, page 1330.</span>
+  </div>
+
+  <p>where $S$ is the sensible heat gain per person (W), $M$ is the metabolic rate (W), $T$ is the air temperature (°C) and $L$ is the latent heat gain per person (W). The radiant fraction of the sensible gain is a user input on the <em>People</em> object; the convective fraction is the remainder.</p>
+
+  <p>For lights, the electrical input is divided into visible radiation, thermal radiation and convective gain — for example, 10% visible, 80% thermal and 10% convective for incandescent lamps, and 20% visible, 20% thermal and 60% convective for fluorescent lamps — with a further return-air fraction that is added to the return air rather than to the zone. For equipment, the radiant fraction and the latent fraction are user inputs. These splits are defined on the <em>Lights</em> and <em>ElectricEquipment</em> objects and described in Section 17.1 of the Engineering Reference.</p>
+
+  <h3>5.3 Infiltration and ventilation</h3>
+  <p>Infiltration is the unintended flow of outdoor air into the zone. The default model modifies a design flow rate by temperature difference and wind speed:</p>
+
+  <div class="eq">
+  $$\text{Infiltration} = I_{\text{design}} \, F_{\text{schedule}} \left[ A + B\left|T_z - T_{odb}\right| + C\,V + D\,V^2 \right] \tag{29}$$
+  <span class="src"><b>Source:</b> EnergyPlus 26.1 Engineering Reference, Eq. (8.2), Section 8.3.2, page 449 (the Coblenz and Achenbach model, implemented in <em>ZoneInfiltration:DesignFlowRate</em>).</span>
+  </div>
+
+  <table>
+    <caption>Table 17. Terms of the infiltration model, Eq. (29).</caption>
+    <thead><tr><th style="width:120px">Symbol</th><th>Full name and meaning</th><th style="width:80px">Unit</th></tr></thead>
+    <tbody>
+      <tr><td>$I_{\text{design}}$</td><td>design infiltration volumetric flow rate</td><td>m³/s</td></tr>
+      <tr><td>$F_{\text{schedule}}$</td><td>schedule multiplier on the design flow rate</td><td>–</td></tr>
+      <tr><td>$A, B, C, D$</td><td>constant, temperature, velocity and velocity-squared coefficients; the EnergyPlus defaults are 1, 0, 0, 0, which gives a constant flow</td><td>–</td></tr>
+      <tr><td>$T_z$</td><td>zone air temperature</td><td>°C</td></tr>
+      <tr><td>$T_{odb}$</td><td>outdoor dry-bulb temperature</td><td>°C</td></tr>
+      <tr><td>$V$</td><td>local wind speed at the building, from Eq. (14)</td><td>m/s</td></tr>
+    </tbody>
+  </table>
+
+  <p>Two further infiltration models are available: the effective leakage area model, based on Sherman and Grimsrud, and the flow coefficient model, based on Walker and Wilson; they are described in Sections 8.3.3 and 8.3.4 of the Engineering Reference. Purpose-provided ventilation is modelled with <em>ZoneVentilation:DesignFlowRate</em> or <em>ZoneVentilation:WindandStackOpenArea</em>, and detailed wind-driven flow with the <em>AirflowNetwork</em>.</p>
+
+  <h3>5.4 Where solar is, and is not, in the zone balance</h3>
+  <div class="note warn"><strong>Important.</strong> Equation (24) contains no solar term. Solar radiation is absorbed at surfaces, raises their temperature, and only then appears as a convective gain $h_i A_i (T_{si} - T_z)$ and as a longwave exchange with the other surfaces. This is exactly the physical statement behind the ASHRAE distinction between space heat gain and space cooling load: the radiant gain is not an air gain until the surfaces release it. In EnergyPlus, the separation is explicit in the two balances; in ASHRAE design methods, it is represented by the radiant time series of Eq. (3).</div>
+
+  <h3>5.5 Solving the balance</h3>
+  <p>Equation (24) is an ordinary differential equation in the zone air temperature. EnergyPlus discretises it and solves it together with the surface balances using a predictor–corrector scheme. The zone air temperature is first predicted from the previous timestep, the surface balances and the air system are solved with that prediction, and the zone temperature is then corrected. The discretisation is selected with <em>ZoneAirHeatBalanceAlgorithm</em>: <em>ThirdOrderBackwardDifference</em> (the default), <em>AnalyticalSolution</em> or <em>EulerMethod</em>. The default simulation timestep is six per hour, set on the <em>Timestep</em> object. Before the run proper, EnergyPlus repeats a warm-up period until the zone temperatures converge.</p>
+
+  <h3>5.6 From zone load to coil load</h3>
+  <p>Equation (25) gives the zone load. The coil load adds the outdoor-air load and the fan heat, as in Eq. (4). This is why a zone-level cooling load calculated from the air balance is not the same as the coil load: a system that supplies outdoor air to the zone carries an additional enthalpy load, and the supply fan adds its power to the air stream. The order is always:</p>
+
+  <div class="flow">surface heat balance  →  zone air heat balance  →  zone cooling load
+                                                   │  + outdoor-air load + fan heat
+                                                   ▼
+                                              coil load
+                                                   │  ÷ COP
+                                                   ▼
+                                              electricity</div>
+</section>
+
+<!-- ================= SECTION 6 ================= -->
+<section id="s6">
+  <h2>6. From heat gain to cooling load</h2>
+  <p>Sections 2 to 5 established the sol-air simplification, the load hierarchy, the surface balance and the zone air balance. This section describes how the radiant part of a heat gain is converted into a cooling load in the ASHRAE design methods, and how the same physics is represented in EnergyPlus. The sol-air temperature that underlies the CLTD method is defined in Section 2.</p>
+
+  <h3>6.1 The radiant time series</h3>
+  <p>The radiant time series (RTS) method treats a heat gain as the sum of a convective part, which becomes load in the same hour, and a radiant part, which becomes load over the following 24 hours. The radiant time factors $r_k$ are the fraction of a radiant gain that appears as load after $k$ hours. They sum to one:</p>
+
+  <div class="eq">
+  $$\sum_{k=0}^{23} r_k = 1 \tag{30}$$
+  <span class="src"><b>Source:</b> ASHRAE Handbook—Fundamentals, Ch. 18, Radiant Time Series (RTS) Method; the unit sum follows from energy conservation and is the normalisation used in the tabulated factors.</span>
+  </div>
+
+  <p>Each heat gain is first split into radiant and convective parts. For solar radiation transmitted through glazing, essentially all of the gain is radiant; for people, part is radiant and part is convective; for lights and equipment, the split depends on the lamp or device type and is tabulated or entered by the user:</p>
+
+  <div class="eq">
+  $$Q_{\text{rad}} = f_{\text{rad}} \, Q_{\text{gain}}, \qquad Q_{\text{conv}} = \left(1 - f_{\text{rad}}\right) Q_{\text{gain}} \tag{31}$$
+  <span class="src"><b>Source:</b> ASHRAE Handbook—Fundamentals, Ch. 18, radiant fractions of heat gains; EnergyPlus implements the same split on the <em>People</em>, <em>Lights</em> and <em>ElectricEquipment</em> objects (Engineering Reference, Section 17.1).</span>
+  </div>
+
+  <p>where $Q_{\text{rad}}$ is the radiant part of the heat gain (W), $Q_{\text{conv}}$ is the convective part (W), $Q_{\text{gain}}$ is the total sensible heat gain (W) and $f_{\text{rad}}$ is the radiant fraction (–). The convective part is added to the zone load immediately; the radiant part is convolved with the radiant time factors as in Eq. (3).</p>
+
+  <h3>6.2 What EnergyPlus does instead</h3>
+  <p>EnergyPlus does not use the RTS tables. It solves the surface heat balance (Section 4) for every surface with conduction transfer functions (Eq. 16), distributes the radiant gains over the surfaces, and solves the zone air balance (Eq. 24). The delay and attenuation of the radiant gains are therefore not imposed through a fixed time series but emerge from the construction properties, the surface heat balances and the timestep. For a given construction, the two approaches represent the same physics; the RTS method is a design-load simplification of what the surface balance does in full.</p>
+
+  <h3>6.3 The CLTD and CLF method</h3>
+  <p>Chapter 17 for residential buildings and older design practice use two further simplifications. The cooling load temperature difference (CLTD) folds the sol-air temperature and the thermal lag into a single equivalent temperature difference for a wall or roof:</p>
+
+  <div class="eq">
+  $$Q_{\text{opaque}} = U A \, \mathrm{CLTD} \tag{32}$$
+  <span class="src"><b>Source:</b> ASHRAE Handbook—Fundamentals, Ch. 17 (Residential Cooling and Heating Load Calculations) and Ch. 18 (CLTD/CLF method), tabulated CLTD values by construction and orientation.</span>
+  </div>
+
+  <p>where $Q_{\text{opaque}}$ is the cooling load from an opaque surface (W), $U$ is the thermal transmittance (W/m²K), $A$ is the surface area (m²) and CLTD is the cooling load temperature difference (K). The cooling load factor (CLF) does the same for a heat gain whose radiant part is delayed:</p>
+
+  <div class="eq">
+  $$Q_{\text{load}} = \mathrm{CLF} \times Q_{\text{gain}} \tag{33}$$
+  <span class="src"><b>Source:</b> ASHRAE Handbook—Fundamentals, Ch. 17 and Ch. 18, cooling load factor tables.</span>
+  </div>
+
+  <p>where CLF is the cooling load factor (–) and $Q_{\text{gain}}$ is the instantaneous heat gain (W). The CLTD/CLF method is coarser than the RTS method and is retained mainly for residential and hand calculations; the RTS method and the full surface balance are preferred for nonresidential buildings.</p>
+</section>
+
+<!-- ================= SECTION 7 ================= -->
+<section id="s7">
+  <h2>7. End-to-end calculation procedure</h2>
+  <p>The table below assembles the equations of Sections 2 to 6 into the order in which a cooling load is actually calculated. The left column is the physical step; the middle columns name the equation and the quantity it produces; the right column names the source. In an EnergyPlus simulation, steps 1 to 8 are solved simultaneously at every timestep, not sequentially; in an ASHRAE design calculation they are evaluated in order for the design hour.</p>
+
+  <table>
+    <caption>Table 18. Calculation sequence from weather to cooling electricity.</caption>
+    <thead><tr><th style="width:170px">Step</th><th>What is computed</th><th style="width:110px">Equation</th><th style="width:230px">Source</th></tr></thead>
+    <tbody>
+      <tr><td>1. Weather and solar geometry</td><td>sun position; DNI, DHI and GHI; sky temperature; outdoor air temperature at building height; wind speed at building height</td><td>(12), (14), (15)</td><td>EnergyPlus Eng. Ref. Sections 5.1, 5.4.2, 3.5.4</td></tr>
+      <tr><td>2. Shading and incident irradiance</td><td>sunlit fraction; beam, sky-diffuse and ground-reflected irradiance on each exterior surface; total incident irradiance</td><td>(8), (9), (10)</td><td>EnergyPlus Eng. Ref. Sections 5.3, 5.4; ASHRAE Ch. 15</td></tr>
+      <tr><td>3. Window transmission</td><td>transmitted and absorbed solar radiation; SHGC; distribution to interior surfaces</td><td>(21), (22), (23)</td><td>EnergyPlus Eng. Ref. Sections 7.7, 7.8; ASHRAE Ch. 15</td></tr>
+      <tr><td>4. Outside-face balance</td><td>exterior surface temperature and conduction flux into each opaque construction</td><td>(7), (11), (13), (16)</td><td>EnergyPlus Eng. Ref. Sections 3.5, 3.1</td></tr>
+      <tr><td>5. Inside-face balance</td><td>inside surface temperature; convective and radiant exchange with the zone</td><td>(17), (18)</td><td>EnergyPlus Eng. Ref. Section 3.6</td></tr>
+      <tr><td>6. Internal gains</td><td>convective, radiant and latent gains from people, lights and equipment</td><td>(26), (27), (28)</td><td>EnergyPlus Eng. Ref. Section 17.1; ASHRAE Ch. 18</td></tr>
+      <tr><td>7. Infiltration and ventilation</td><td>mass flow of outdoor air into the zone and its sensible and latent load</td><td>(29)</td><td>EnergyPlus Eng. Ref. Section 8.3</td></tr>
+      <tr><td>8. Zone air balance</td><td>zone air temperature, or the system output required at the setpoint (the zone cooling load)</td><td>(24), (25)</td><td>EnergyPlus Eng. Ref. Section 2.1</td></tr>
+      <tr><td>9. Radiant time delay</td><td>conversion of radiant gains into cooling load over time</td><td>(3), (30), (31)</td><td>ASHRAE Ch. 18; or the surface balances of step 5</td></tr>
+      <tr><td>10. Coil and electricity</td><td>coil load from the space load plus outdoor-air load and fan heat; electricity from the COP</td><td>(4), (5), (6)</td><td>ASHRAE Ch. 18; EnergyPlus coil and fan models</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note"><strong>Reading the sequence.</strong> Steps 1 to 3 are where urban morphology enters: they determine how much solar energy reaches each surface and window. Steps 4 to 7 are where the building enters: absorptance, emissivity, insulation, glazing, airtightness and internal gains. Steps 8 to 10 are where the system enters: setpoint, outdoor-air rate, fan power and COP. A morphology study that stops at step 3 measures a resource; one that stops at step 8 measures a load; one that reaches step 10 measures electricity.</div>
+</section>
+
+<!-- ================= SECTION 8 ================= -->
+<section id="s8">
+  <h2>8. Where solar, temperature, wind, people and equipment enter</h2>
+  <p>The table below is the index for the rest of the calculation. Each row names a physical driver, the equation in which it appears, the EnergyPlus input object that controls it, and the ASHRAE chapter that describes it. It makes explicit that no single equation contains all drivers: solar enters through the surface balance and the windows, temperature through the surface and air balances, wind through the exterior convection coefficient and infiltration, and people and equipment through the internal gain terms.</p>
+
+  <table>
+    <caption>Table 19. Driver-to-equation map.</caption>
+    <thead><tr><th style="width:150px">Driver</th><th>Where it enters</th><th style="width:100px">Equation</th><th style="width:220px">EnergyPlus object or setting</th><th style="width:170px">ASHRAE source</th></tr></thead>
+    <tbody>
+      <tr><td>Direct beam solar</td><td>absorbed shortwave on opaque surfaces; transmitted beam through windows</td><td>(8), (23)</td><td>sun position and shadow calculation; <em>ShadowCalculation</em></td><td>Ch. 15, Ch. 18</td></tr>
+      <tr><td>Diffuse sky solar</td><td>Perez anisotropic sky on each tilted surface</td><td>(9)</td><td><em>ShadowCalculation</em>; sky diffuse model</td><td>Ch. 15, Ch. 18</td></tr>
+      <tr><td>Ground-reflected solar</td><td>ground irradiance weighted by the surface view factor</td><td>(10)</td><td><em>Site:GroundReflectance</em></td><td>Ch. 15</td></tr>
+      <tr><td>Outdoor air temperature</td><td>exterior convection; conduction; infiltration</td><td>(7), (13), (15), (29)</td><td>weather file; <em>Site:WeatherStation</em>; <em>Site:HeightVariation</em></td><td>Ch. 16, Ch. 18</td></tr>
+      <tr><td>Sky longwave radiation</td><td>net longwave exchange at the outside face</td><td>(11), (12)</td><td>weather file; <em>WeatherProperty:SkyTemperature</em></td><td>Ch. 18</td></tr>
+      <tr><td>Wind — convection</td><td>exterior convection coefficient</td><td>(13), (14)</td><td><em>SurfaceConvectionAlgorithm:Outside</em></td><td>Ch. 16, Ch. 18</td></tr>
+      <tr><td>Wind — infiltration</td><td>wind term in the infiltration model</td><td>(29)</td><td><em>ZoneInfiltration:DesignFlowRate</em></td><td>Ch. 16</td></tr>
+      <tr><td>Wind — ventilation</td><td>wind-driven and stack-driven natural ventilation</td><td>—</td><td><em>ZoneVentilation:WindandStackOpenArea</em>; <em>AirflowNetwork</em></td><td>Ch. 16</td></tr>
+      <tr><td>Indoor setpoint</td><td>zone air balance and utilization of gains</td><td>(24), (25)</td><td><em>ZoneControl:Thermostat</em>; schedules</td><td>Ch. 17, Ch. 18; Standard 55</td></tr>
+      <tr><td>People</td><td>sensible, latent, radiant and convective gains</td><td>(26), (27), (28)</td><td><em>People</em></td><td>Ch. 18</td></tr>
+      <tr><td>Lighting</td><td>visible, thermal-radiant and convective gains; return-air fraction</td><td>(26)</td><td><em>Lights</em></td><td>Ch. 18</td></tr>
+      <tr><td>Equipment</td><td>radiant, convective and latent gains</td><td>(26)</td><td><em>ElectricEquipment</em>, <em>GasEquipment</em></td><td>Ch. 18</td></tr>
+      <tr><td>Ventilation air</td><td>outdoor-air load and latent load</td><td>(4), (5)</td><td><em>DesignSpecification:OutdoorAir</em>; <em>Controller:OutdoorAir</em></td><td>Standard 62.1 and Ch. 18</td></tr>
+      <tr><td>Thermal mass</td><td>delay and attenuation of conduction and radiant gains</td><td>(16), (3)</td><td><em>Construction</em> layers; <em>HeatBalanceAlgorithm</em></td><td>Ch. 17, Ch. 18</td></tr>
+      <tr><td>Glazing optics</td><td>transmitted and absorbed solar; U-value</td><td>(19)–(23)</td><td><em>WindowMaterial:Glazing</em>; <em>Construction</em></td><td>Ch. 15</td></tr>
+    </tbody>
+  </table>
+
+  <p>Two practical consequences follow from the table. First, wind that is difficult to obtain locally is needed only in two places — the exterior convection coefficient (Eq. 13) and the infiltration wind term (Eq. 29) — and both can be bounded with a design wind speed or a climate-average wind speed without a full urban wind field. Second, the temperature that matters for the load is not a single number: the outdoor dry bulb enters conduction and infiltration, the sky temperature enters longwave, and the indoor setpoint enters the zone balance. A study that has outdoor temperature but no wind is therefore incomplete only in the two wind terms, not in the solar or temperature terms.</p>
+</section>
+
+<!-- ================= SECTION 9 ================= -->
+<section id="s9">
+  <h2>9. Illustrative numerical example</h2>
+  <p>The following example is deliberately simple. It applies the sol-air form of the surface balance to a single top-floor zone at one summer design hour, then assembles the zone and coil loads. It is intended to show the relative size of the terms and the role of each driver; it is not a design calculation, and it does not apply the radiant time delay or the full conduction transfer functions.</p>
+
+  <h3>9.1 Assumptions</h3>
+  <table>
+    <caption>Table 20. Assumptions for the illustrative example.</caption>
+    <thead><tr><th style="width:230px">Quantity</th><th>Value</th></tr></thead>
+    <tbody>
+      <tr><td>Zone floor area and height</td><td>100 m², 2.8 m (volume 280 m³)</td></tr>
+      <tr><td>Outdoor air temperature $T_o$</td><td>33 °C</td></tr>
+      <tr><td>Indoor setpoint $T_i$</td><td>25 °C</td></tr>
+      <tr><td>Outdoor and indoor humidity ratio</td><td>0.0194 and 0.0099 kg water per kg dry air</td></tr>
+      <tr><td>West wall: area, U-value, absorptance, emissivity</td><td>20 m², 1.0 W/m²K, 0.6, 0.9</td></tr>
+      <tr><td>West wall incident irradiance $I_t$</td><td>600 W/m²</td></tr>
+      <tr><td>West window: area, SHGC, U-value</td><td>6 m², 0.45, 3.0 W/m²K</td></tr>
+      <tr><td>Roof: area, U-value, absorptance, emissivity</td><td>100 m², 0.4 W/m²K, 0.8, 0.9</td></tr>
+      <tr><td>Roof incident irradiance $I_t$</td><td>800 W/m²</td></tr>
+      <tr><td>Exterior convection coefficient $h_o$</td><td>17 W/m²K</td></tr>
+      <tr><td>Occupants</td><td>6 people, 75 W sensible and 55 W latent each</td></tr>
+      <tr><td>Lighting and equipment</td><td>8 W/m² and 5 W/m² of floor area</td></tr>
+      <tr><td>Infiltration</td><td>0.5 air changes per hour</td></tr>
+      <tr><td>Supply fan heat</td><td>3% of the zone load</td></tr>
+      <tr><td>System COP</td><td>3.0</td></tr>
+    </tbody>
+  </table>
+
+  <h3>9.2 Surface terms</h3>
+  <p><strong>West wall.</strong> The sol-air temperature follows Eq. (1), with $\Delta R = 0$ for a vertical surface:</p>
+  <p style="text-align:center">$T_{sa} = 33 + 0.6 \times 600 / 17 = 33 + 21.2 = 54.2$ °C</p>
+  <p>and the conduction heat gain follows Eq. (2): $q'' = 1.0 \times (54.2 - 25) = 29.2$ W/m², so $Q = 29.2 \times 20 = 584$ W. Without solar the same wall would conduct $1.0 \times (33 - 25) = 8$ W/m², or 160 W; the sun multiplies the wall gain by about 3.6.</p>
+
+  <p><strong>West window.</strong> Transmitted solar follows Eq. (23): $Q = 6 \times 0.45 \times 600 = 1620$ W. Window conduction is $3.0 \times 6 \times (33 - 25) = 144$ W, using the outdoor air temperature in Eq. (2) because the transmitted solar gain is accounted for separately by the SHGC.</p>
+
+  <p><strong>Roof.</strong> With $\Delta R = 63$ W/m² for a horizontal surface, Eq. (1) gives $T_{sa} = 33 + 0.8 \times 800 / 17 - 0.9 \times 63 / 17 = 33 + 37.6 - 3.3 = 67.3$ °C. Conduction is $0.4 \times (67.3 - 25) = 16.9$ W/m², so $Q = 1693$ W.</p>
+
+  <h3>9.3 Zone and coil loads</h3>
+  <table>
+    <caption>Table 21. Assembled loads for the illustrative example.</caption>
+    <thead><tr><th>Component</th><th style="width:100px">Equation</th><th style="width:150px">Calculation</th><th style="width:90px">Load (W)</th></tr></thead>
+    <tbody>
+      <tr><td>West wall conduction (sol-air)</td><td>(1), (2)</td><td>1.0 × 20 × (54.2 − 25)</td><td>584</td></tr>
+      <tr><td>West window solar</td><td>(23)</td><td>6 × 0.45 × 600</td><td>1620</td></tr>
+      <tr><td>West window conduction</td><td>(2)</td><td>3.0 × 6 × 8</td><td>144</td></tr>
+      <tr><td>Roof conduction (sol-air)</td><td>(1), (2)</td><td>0.4 × 100 × (67.3 − 25)</td><td>1693</td></tr>
+      <tr><td>Occupants, sensible</td><td>(27)</td><td>6 × 75</td><td>450</td></tr>
+      <tr><td>Lighting</td><td>(26)</td><td>8 × 100</td><td>800</td></tr>
+      <tr><td>Equipment</td><td>(26)</td><td>5 × 100</td><td>500</td></tr>
+      <tr><td>Infiltration, sensible</td><td>(29)</td><td>0.0467 × 1005 × 8</td><td>375</td></tr>
+      <tr><td><strong>Sensible zone load</strong></td><td>(25)</td><td>sum of the above</td><td><strong>6166</strong></td></tr>
+      <tr><td>Occupants, latent</td><td>(28)</td><td>6 × 55</td><td>330</td></tr>
+      <tr><td>Infiltration, latent</td><td>(29)</td><td>0.0467 × 2.45 × 10⁶ × 0.0095</td><td>1086</td></tr>
+      <tr><td><strong>Latent zone load</strong></td><td>—</td><td>sum of the above</td><td><strong>1416</strong></td></tr>
+      <tr><td>Supply fan heat</td><td>(4)</td><td>3% of 7582 W</td><td>227</td></tr>
+      <tr><td><strong>Coil load</strong></td><td>(4)</td><td>6166 + 1416 + 227</td><td><strong>7809</strong></td></tr>
+      <tr><td><strong>Electricity at COP 3.0</strong></td><td>(6)</td><td>7809 / 3.0</td><td><strong>2603</strong></td></tr>
+    </tbody>
+  </table>
+
+  <p>The example makes four points that are easy to lose in a longer calculation. The window solar gain, 1620 W, is about a fifth of the total and depends almost entirely on the incident irradiance, the window area and the SHGC. The roof, although it has only one surface, contributes 1693 W because the horizontal irradiance and the longwave correction make the sol-air temperature 67 °C. The latent load, 1416 W, is about a fifth of the total and comes mostly from infiltration rather than from the occupants. And the coil load is 7809 W, not 6166 W, because the latent and fan terms are added at the coil rather than at the zone.</p>
+
+  <div class="note warn"><strong>What the example does not do.</strong> It uses a steady-state sol-air temperature rather than the conduction transfer functions of Eq. (16); it does not apply the radiant time series of Eq. (3); it does not include the thermal mass of the walls and floor; and it uses a single hour rather than a full year. A real calculation would show a lower instantaneous cooling load at this hour, because much of the radiant gain would be stored and released later, and a different annual total. The purpose here is to show the structure and the relative magnitudes, not to produce a design value.</div>
+</section>
+
+<!-- ================= SECTION 10 ================= -->
+<section id="s10">
+  <h2>10. Sources</h2>
+
+  <h3>10.1 ASHRAE Handbook—Fundamentals</h3>
+  <p>ASHRAE. <em>2021 ASHRAE Handbook—Fundamentals</em>. Atlanta: American Society of Heating, Refrigerating and Air-Conditioning Engineers. Chapter numbering follows the 2021 edition and may differ in other editions.</p>
+  <ul class="tight">
+    <li><strong>Chapter 2, Thermodynamics and Refrigeration Cycles</strong> — definition of the coefficient of performance (COP), used in Eq. (6).</li>
+    <li><strong>Chapter 15, Fenestration</strong> — solar heat gain coefficient (SHGC), solar gain through glazing, and the tilted-surface solar components, used in Eqs. (22) and (23).</li>
+    <li><strong>Chapter 16, Ventilation and Infiltration</strong> — wind speed profile coefficients and infiltration models, used in Eqs. (14) and (29).</li>
+    <li><strong>Chapter 17, Residential Cooling and Heating Load Calculations</strong> — residential load procedure, CLTD/SCL/CLF method, and the residential-specific effects described in Section 3.5.</li>
+    <li><strong>Chapter 18, Nonresidential Cooling and Heating Load Calculations</strong> — definitions of space heat gain, space cooling load and coil load (Section 3.1); the radiant time series method (Eqs. 3, 30, 31); the CLTD/CLF method (Eqs. 32, 33); sol-air temperature (Eq. 1); radiant fractions of internal gains (Eq. 31).</li>
+  </ul>
+  <p>ASHRAE chapters are cited by chapter and section rather than by equation number, because equation numbering differs between editions.</p>
+
+  <h3>10.2 EnergyPlus 26.1 Engineering Reference</h3>
+  <p>U.S. Department of Energy. <em>EnergyPlus 26.1.0 Engineering Reference</em>. The equations in this note are taken from the copy installed at <code>/Applications/EnergyPlus-26-1-0/Documentation/EngineeringReference.pdf</code>; page numbers refer to that PDF.</p>
+  <ul class="tight">
+    <li><strong>Section 2.1, Eq. (2.1) and Eq. (2.2), pages 28–29</strong> — zone air heat balance and steady-state system load, Eqs. (24) and (25).</li>
+    <li><strong>Section 3.1.1, Eq. (3.3), page 63</strong> — conduction transfer function for the outside face, Eq. (16).</li>
+    <li><strong>Section 3.5, Eq. (3.56), page 89</strong> — outside-face heat balance, Eq. (7).</li>
+    <li><strong>Section 3.5.2, Eq. (3.58), pages 91–92</strong> — external longwave radiation, Eq. (11).</li>
+    <li><strong>Section 3.5.4, Eqs. (3.81)–(3.84), pages 96–97</strong> — local air temperature and wind speed profiles, Eqs. (14) and (15).</li>
+    <li><strong>Section 3.5.5, Eq. (3.85), page 98</strong> — exterior convection, Eq. (13), and the convection algorithm options.</li>
+    <li><strong>Section 3.6, Eq. (3.107), page 109; Section 3.6.2.3, Eq. (3.113), page 114</strong> — inside-face heat balance and interior convection, Eqs. (17) and (18).</li>
+    <li><strong>Section 5.1.3, Eq. (5.5), page 201</strong> — sky temperature, Eq. (12).</li>
+    <li><strong>Section 5.3.1, Eqs. (5.16)–(5.20), pages 208–209</strong> — Perez anisotropic sky diffuse radiation, Eq. (9).</li>
+    <li><strong>Section 5.4.7, Eq. (5.70), page 228</strong> — absorbed solar radiation on exterior surfaces, Eq. (8).</li>
+    <li><strong>Section 7.7.4, pages 302–303</strong> — SHGC definition and caveats, Eq. (22).</li>
+    <li><strong>Section 7.8.1, Eqs. (7.434)–(7.438), page 379</strong> — glazing heat balance and absorbed radiation, Eqs. (19)–(21).</li>
+    <li><strong>Section 8.3.2, Eq. (8.2), page 449</strong> — infiltration design flow rate, Eq. (29); the effective leakage area and flow coefficient models are in Sections 8.3.3 and 8.3.4.</li>
+    <li><strong>Section 17.1, pages 1328–1330</strong> — zone internal gains, Eqs. (26)–(28).</li>
+  </ul>
+
+  <h3>10.3 Standards and other references</h3>
+  <ul class="tight">
+    <li>ASHRAE. <em>ANSI/ASHRAE Standard 62.1, Ventilation for Acceptable Indoor Air Quality</em> — nonresidential outdoor-air rates (Section 3.5).</li>
+    <li>ASHRAE. <em>ANSI/ASHRAE Standard 62.2, Ventilation and Acceptable Indoor Air Quality in Residential Buildings</em> — residential ventilation (Section 3.5).</li>
+    <li>ASHRAE. <em>ANSI/ASHRAE Standard 55, Thermal Environmental Conditions for Human Occupancy</em> — indoor design conditions (Section 8).</li>
+    <li>ISO. <em>ISO 13790:2008, Energy performance of buildings — Calculation of energy use for space heating and cooling</em>; superseded by <em>ISO 52016-1:2017</em> — gain utilization factor and the additive transmission, ventilation, internal and solar terms (Section 3).</li>
+    <li>ASHRAE. <em>ASHRAE Guideline 14, Measurement of Energy, Demand, and Water Savings</em> — inverse modelling and energy-signature methods, relevant to validating a calculated load against metered data (Section 10.4).</li>
+  </ul>
+
+  <h3>10.4 A note on what is standard and what is adapted</h3>
+  <p>The following equations are reproduced as printed in the cited source, with only the notation adapted where stated in the source tag: Eqs. (7)–(21), (24), (25), (27)–(29). The following are standard definitions or a standard structure restated in the notation of this note: Eqs. (1)–(6), (22), (23), (26), (30)–(33). Equations (3) and (31) are the general convolution and split forms of the ASHRAE RTS method rather than a verbatim equation from a specific edition. No equation in this note is an invention: where a form is adapted, the adaptation is stated.</p>
+</section>
+
+
+</main>
+
+<footer>
+  <div class="inner">
+    <p><strong>Document scope.</strong> This note is a methods reference, not a design calculation. Equations are reproduced from, or adapted from, the sources named in each source tag; the adaptation is stated where the notation has been changed. Numerical examples are illustrative and are not valid for design.</p>
+    <p>Prepared 1 December 2026 for the Hong Kong residential cooling proxy study. EnergyPlus version referenced: 26.1.0.</p>
+  </div>
+</footer>
+
+<!-- ================= READING ANNOTATIONS (UI) ================= -->
+<div id="annot-toolbar" class="annot-ui" role="toolbar" aria-label="Highlight the selected text">
+  <span class="tb-label">Highlight</span>
+  <button class="sw" data-color="yellow" title="Yellow highlight" aria-label="Highlight in yellow"></button>
+  <button class="sw" data-color="green" title="Green highlight" aria-label="Highlight in green"></button>
+  <button class="sw" data-color="blue" title="Blue highlight" aria-label="Highlight in blue"></button>
+  <button class="sw" data-color="pink" title="Pink highlight" aria-label="Highlight in pink"></button>
+  <span class="tb-sep" aria-hidden="true"></span>
+  <button class="note-btn" id="annot-add-note" title="Highlight and write a note">Note…</button>
+</div>
+
+<div id="annot-pop" class="annot-ui" role="dialog" aria-label="Annotation editor">
+  <p class="q" id="annot-pop-quote"></p>
+  <textarea id="annot-pop-note" placeholder="Add a note to this highlight…" aria-label="Annotation note"></textarea>
+  <div class="row" aria-label="Highlight colour">
+    <button class="sw" data-color="yellow" title="Yellow" aria-label="Yellow"></button>
+    <button class="sw" data-color="green" title="Green" aria-label="Green"></button>
+    <button class="sw" data-color="blue" title="Blue" aria-label="Blue"></button>
+    <button class="sw" data-color="pink" title="Pink" aria-label="Pink"></button>
+    <span class="grow" id="annot-pop-meta"></span>
+  </div>
+  <div class="row">
+    <button class="btn danger" id="annot-pop-delete">Delete</button>
+    <span class="grow"></span>
+    <button class="btn" id="annot-pop-cancel">Cancel</button>
+    <button class="btn primary" id="annot-pop-save">Save note</button>
+  </div>
+</div>
+
+<button id="annot-toggle" class="annot-ui" aria-controls="annot-panel" aria-expanded="false">Annotations <span class="count" id="annot-count">0</span></button>
+
+<aside id="annot-panel" class="annot-ui" aria-label="Saved annotations">
+  <div class="head">
+    <div class="row">
+      <div style="flex:1">
+        <h2>Annotations</h2>
+        <p>Select text to highlight it; click a highlight to add or edit a note. Stored in this browser — export to keep a copy.</p>
+      </div>
+      <button class="btn" id="annot-close" aria-label="Close annotations panel">Close</button>
+    </div>
+  </div>
+  <div class="tools">
+    <button class="btn" id="annot-export-md">Export .md</button>
+    <button class="btn" id="annot-export-json">Export .json</button>
+    <button class="btn" id="annot-import-btn">Import</button>
+    <button class="btn" id="annot-clear">Clear all</button>
+    <input type="file" id="annot-import-file" accept="application/json,.json" hidden>
+  </div>
+  <div id="annot-list"></div>
+  <div id="annot-empty">No annotations yet.<br>Select text in the document, then choose a colour from the floating toolbar. Click any highlight to attach a note.</div>
+</aside>
+
+<div id="annot-toast" class="annot-ui" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var ROOT = document.querySelector('main');
+  if (!ROOT) return;
+
+  var COLORS = { yellow: '#ffe98a', green: '#b9f0c0', blue: '#b8dcff', pink: '#ffc6d9' };
+  var COLOR_NAMES = { yellow: 'Yellow', green: 'Green', blue: 'Blue', pink: 'Pink' };
+  var STORE_KEY = 'tb-annotations-v1:' + location.pathname + ':' + document.title;
+  var HINT_KEY = STORE_KEY + ':hint';
+  var supportsHighlight = !!(window.CSS && CSS.highlights && typeof Highlight === 'function');
+
+  var annotations = [];
+  var pendingRange = null;
+  var editingId = null;
+  var editingColor = 'yellow';
+  var toastTimer = null;
+  var selTimer = null;
+  var booted = false;
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function uid() { return 'a' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+  function toast(msg) {
+    var el = $('annot-toast'); if (!el) return;
+    el.textContent = msg; el.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('on'); }, 2800);
+  }
+
+  /* ---------- anchors ---------- */
+  function nodePath(node) {
+    var path = [], n = node;
+    while (n && n !== ROOT) {
+      var parent = n.parentNode;
+      if (!parent) return null;
+      path.unshift(Array.prototype.indexOf.call(parent.childNodes, n));
+      n = parent;
+    }
+    return n === ROOT ? path : null;
+  }
+  function nodeFromPath(path) {
+    if (!Array.isArray(path)) return null;
+    var n = ROOT;
+    for (var i = 0; i < path.length; i++) {
+      if (!n) return null;
+      n = n.childNodes[path[i]];
+    }
+    return n || null;
+  }
+  function sectionLabel(node) {
+    var el = (node && node.nodeType === 1) ? node : (node && node.parentElement);
+    while (el && el !== ROOT) {
+      if (el.tagName === 'SECTION') {
+        var h = el.querySelector('h2');
+        return h ? h.textContent.replace(/\s+/g, ' ').trim() : (el.id || 'Section');
+      }
+      el = el.parentElement;
+    }
+    return 'Document';
+  }
+  function textMap() {
+    var nodes = [], starts = [], parts = [], total = 0;
+    var walker = document.createTreeWalker(ROOT, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        if (!n.nodeValue || !n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+        var p = n.parentElement;
+        if (p && p.closest('.annot-ui')) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var n;
+    while ((n = walker.nextNode())) {
+      nodes.push(n); starts.push(total); parts.push(n.nodeValue); total += n.nodeValue.length;
+    }
+    return { nodes: nodes, starts: starts, text: parts.join('') };
+  }
+  function locate(map, pos) {
+    for (var i = map.nodes.length - 1; i >= 0; i--) {
+      if (map.starts[i] <= pos) return { node: map.nodes[i], offset: pos - map.starts[i] };
+    }
+    return null;
+  }
+  function rangeByQuote(a) {
+    var map = textMap();
+    var candidates = [a.quoteRaw, a.quote];
+    var idx = -1, useLen = 0;
+    for (var i = 0; i < candidates.length; i++) {
+      var q = candidates[i];
+      if (!q) continue;
+      idx = map.text.indexOf(q);
+      if (idx >= 0) { useLen = q.length; break; }
+      if (q.length > 80) {
+        idx = map.text.indexOf(q.slice(0, 80));
+        if (idx >= 0) { useLen = 80; break; }
+      }
+    }
+    if (idx < 0) return null;
+    var s = locate(map, idx), e = locate(map, idx + useLen);
+    if (!s || !e) return null;
+    var r = document.createRange();
+    try { r.setStart(s.node, s.offset); r.setEnd(e.node, e.offset); } catch (err) { return null; }
+    return r.collapsed ? null : r;
+  }
+  function makeRange(a) {
+    var s = nodeFromPath(a.start), e = nodeFromPath(a.end);
+    if (s && e) {
+      try {
+        var r = document.createRange();
+        r.setStart(s, a.startOffset);
+        r.setEnd(e, a.endOffset);
+        if (!r.collapsed && r.toString().trim()) return r;
+      } catch (err) {}
+    }
+    return rangeByQuote(a);
+  }
+  function serialize(range) {
+    var start = nodePath(range.startContainer), end = nodePath(range.endContainer);
+    if (!start || !end) return null;
+    var raw = range.toString();
+    var quote = raw.replace(/\s+/g, ' ').trim();
+    if (!quote) return null;
+    return {
+      start: start, startOffset: range.startOffset,
+      end: end, endOffset: range.endOffset,
+      quote: quote, quoteRaw: raw.slice(0, 1200)
+    };
+  }
+
+  /* ---------- highlights ---------- */
+  function renderHighlights() {
+    if (!supportsHighlight) return;
+    ['yellow', 'green', 'blue', 'pink'].forEach(function (c) {
+      try { CSS.highlights.delete('hl-' + c); } catch (e) {}
+    });
+    var groups = {};
+    ['yellow', 'green', 'blue', 'pink'].forEach(function (c) { groups[c] = new Highlight(); });
+    annotations.forEach(function (a) {
+      if (!a.range) return;
+      (groups[a.color] || groups.yellow).add(a.range);
+    });
+    Object.keys(groups).forEach(function (c) {
+      if (groups[c].size) CSS.highlights.set('hl-' + c, groups[c]);
+    });
+  }
+  function flash(range) {
+    if (!supportsHighlight || !range) return;
+    try {
+      var h = new Highlight(); h.add(range);
+      CSS.highlights.set('hl-flash', h);
+      setTimeout(function () { try { CSS.highlights.delete('hl-flash'); } catch (e) {} }, 1500);
+    } catch (e) {}
+  }
+
+  /* ---------- persistence ---------- */
+  function clean(a) {
+    return { id: a.id, color: a.color, note: a.note, quote: a.quote, quoteRaw: a.quoteRaw,
+      section: a.section, created: a.created, updated: a.updated,
+      start: a.start, startOffset: a.startOffset, end: a.end, endOffset: a.endOffset };
+  }
+  function persist() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(annotations.map(clean))); }
+    catch (e) { toast('Could not save annotations in this browser’s storage'); }
+  }
+  function load() {
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (!raw) return;
+      var arr = JSON.parse(raw);
+      if (!Array.isArray(arr)) return;
+      annotations = arr.filter(function (a) { return a && a.id && a.quote; }).map(function (a) {
+        a.color = COLORS[a.color] ? a.color : 'yellow';
+        a.note = a.note || '';
+        a.range = makeRange(a);
+        return a;
+      });
+    } catch (e) { annotations = []; }
+  }
+
+  /* ---------- panel ---------- */
+  function sortAnnotations() {
+    return annotations.slice().sort(function (a, b) {
+      if (!a.range && !b.range) return 0;
+      if (!a.range) return 1;
+      if (!b.range) return -1;
+      try { return a.range.compareBoundaryPoints(Range.START_TO_START, b.range); } catch (e) { return 0; }
+    });
+  }
+  function renderPanel() {
+    var list = $('annot-list'), empty = $('annot-empty');
+    var sorted = sortAnnotations();
+    $('annot-count').textContent = String(annotations.length);
+    list.innerHTML = '';
+    if (!annotations.length) { empty.style.display = 'block'; return; }
+    empty.style.display = 'none';
+    sorted.forEach(function (a) {
+      var item = document.createElement('div');
+      item.className = 'annot-item';
+      item.dataset.id = a.id;
+      item.style.borderLeftColor = COLORS[a.color] || COLORS.yellow;
+      var when = new Date(a.updated || a.created || Date.now());
+      item.innerHTML =
+        '<p class="quote">“' + esc(a.quote) + '”' + (a.range ? '' : ' <span style="color:#9b2f24">(anchor not found)</span>') + '</p>' +
+        (a.note ? '<div class="note">' + esc(a.note) + '</div>' : '') +
+        '<div class="meta"><span class="where">' + esc(a.section || 'Document') + '</span><span>' + when.toLocaleDateString() + '</span></div>' +
+        '<div class="actions"><button data-act="go">Go to</button><button data-act="edit">Edit note</button><button data-act="del">Delete</button></div>';
+      list.appendChild(item);
+    });
+  }
+  function openPanel() { document.body.classList.add('annot-open'); $('annot-toggle').setAttribute('aria-expanded', 'true'); }
+  function closePanel() { document.body.classList.remove('annot-open'); $('annot-toggle').setAttribute('aria-expanded', 'false'); }
+  function scrollToAnnotation(a) {
+    if (!a.range) { toast('The anchor for this annotation could not be found in this rendering'); return; }
+    var r = a.range.getBoundingClientRect();
+    window.scrollTo({ top: window.scrollY + r.top - 140, behavior: 'smooth' });
+    flash(a.range);
+    if (window.innerWidth < 900) closePanel();
+  }
+  function deleteAnnotation(a) {
+    annotations = annotations.filter(function (x) { return x.id !== a.id; });
+    persist(); renderHighlights(); renderPanel(); closeEditor();
+    toast('Annotation deleted');
+  }
+
+  /* ---------- editor ---------- */
+  function syncPopColors() {
+    $('annot-pop').querySelectorAll('.sw').forEach(function (b) {
+      b.classList.toggle('sel', b.getAttribute('data-color') === editingColor);
+    });
+  }
+  function showPop(x, y) {
+    var pop = $('annot-pop');
+    pop.classList.add('on');
+    var w = pop.offsetWidth || 340, h = pop.offsetHeight || 260;
+    var left = Math.min(Math.max(10, x + 12), window.innerWidth - w - 10);
+    var top = Math.min(Math.max(10, y + 12), window.innerHeight - h - 10);
+    pop.style.left = left + 'px'; pop.style.top = top + 'px';
+  }
+  function openEditor(a, x, y) {
+    editingId = a.id; editingColor = a.color || 'yellow';
+    $('annot-pop-quote').textContent = '“' + (a.quote || '') + '”';
+    $('annot-pop-note').value = a.note || '';
+    $('annot-pop-meta').textContent = (a.section || 'Document') + (a.range ? '' : ' · anchor not found');
+    $('annot-pop-quote').style.borderLeftColor = COLORS[editingColor] || COLORS.yellow;
+    syncPopColors();
+    showPop(x == null ? window.innerWidth / 2 : x, y == null ? 120 : y);
+    setTimeout(function () { $('annot-pop-note').focus(); }, 40);
+  }
+  function commitEditor() {
+    var a = annotations.find(function (x) { return x.id === editingId; });
+    if (!a) return false;
+    var note = $('annot-pop-note').value.trim();
+    var changed = (note !== a.note) || (editingColor !== a.color);
+    if (changed) {
+      a.note = note; a.color = editingColor; a.updated = Date.now();
+      persist(); renderHighlights(); renderPanel();
+    }
+    return changed;
+  }
+  function closeEditor() {
+    editingId = null;
+    var pop = $('annot-pop'); if (pop) pop.classList.remove('on');
+  }
+
+  /* ---------- selection toolbar ---------- */
+  function showToolbar(range) {
+    var rect = range.getBoundingClientRect();
+    if (!rect || (!rect.width && !rect.height)) return;
+    var tb = $('annot-toolbar');
+    tb.classList.add('on');
+    var w = tb.offsetWidth || 250, h = tb.offsetHeight || 38;
+    var left = Math.min(Math.max(8, rect.left + rect.width / 2 - w / 2), window.innerWidth - w - 8);
+    var top = rect.top - h - 10;
+    if (top < 8) top = rect.bottom + 10;
+    tb.style.left = left + 'px'; tb.style.top = top + 'px';
+  }
+  function hideToolbar() { pendingRange = null; var tb = $('annot-toolbar'); if (tb) tb.classList.remove('on'); }
+  function checkSelection() {
+    if ($('annot-pop').classList.contains('on')) return;
+    var sel = window.getSelection();
+    if (!sel || sel.isCollapsed || !sel.rangeCount) { hideToolbar(); return; }
+    var range = sel.getRangeAt(0);
+    if (!ROOT.contains(range.commonAncestorContainer)) { hideToolbar(); return; }
+    var anc = range.commonAncestorContainer;
+    var el = anc.nodeType === 1 ? anc : anc.parentElement;
+    if (el && el.closest('.annot-ui')) { hideToolbar(); return; }
+    pendingRange = range.cloneRange();
+    showToolbar(range);
+  }
+  function scheduleSelection() {
+    clearTimeout(selTimer);
+    selTimer = setTimeout(checkSelection, 30);
+  }
+  function createAnnotation(color, withNote) {
+    if (!pendingRange) { toast('Select some text first'); return; }
+    var ser = serialize(pendingRange);
+    if (!ser) { toast('That selection cannot be highlighted'); return; }
+    var a = { id: uid(), color: color, note: '', section: sectionLabel(pendingRange.startContainer),
+      created: Date.now(), updated: Date.now() };
+    Object.assign(a, ser);
+    a.range = pendingRange.cloneRange();
+    annotations.push(a);
+    persist(); renderHighlights(); renderPanel();
+    var rect = a.range.getBoundingClientRect();
+    try { window.getSelection().removeAllRanges(); } catch (e) {}
+    hideToolbar();
+    if (withNote) { openEditor(a, rect.left, rect.bottom); }
+    else { toast('Highlight saved — click it to add a note'); }
+  }
+
+  /* ---------- events ---------- */
+  document.addEventListener('selectionchange', scheduleSelection);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { closeEditor(); hideToolbar(); closePanel(); }
+  });
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('.annot-ui')) return;
+    if (editingId) { commitEditor(); closeEditor(); }
+    var caret = document.caretRangeFromPoint ? document.caretRangeFromPoint(e.clientX, e.clientY) : null;
+    if (!caret) return;
+    var n = caret.startContainer, o = caret.startOffset;
+    var hit = annotations.find(function (a) {
+      if (!a.range) return false;
+      try { if (a.range.isPointInRange(n, o)) return true; } catch (err) {}
+      return (a.range.startContainer === n && a.range.startOffset === o) ||
+             (a.range.endContainer === n && a.range.endOffset === o);
+    });
+    if (hit) {
+      var rr = hit.range.getBoundingClientRect();
+      openEditor(hit, rr.left, rr.bottom);
+    }
+  });
+  document.querySelectorAll('#annot-toolbar .sw').forEach(function (btn) {
+    btn.addEventListener('mousedown', function (e) { e.preventDefault(); });
+    btn.addEventListener('click', function () { createAnnotation(btn.getAttribute('data-color'), false); });
+  });
+  $('annot-add-note').addEventListener('mousedown', function (e) { e.preventDefault(); });
+  $('annot-add-note').addEventListener('click', function () { createAnnotation('yellow', true); });
+  document.querySelectorAll('#annot-pop .sw').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      editingColor = btn.getAttribute('data-color');
+      $('annot-pop-quote').style.borderLeftColor = COLORS[editingColor] || COLORS.yellow;
+      syncPopColors();
+    });
+  });
+  $('annot-pop-save').addEventListener('click', function () {
+    var changed = commitEditor(); closeEditor();
+    toast(changed ? 'Note saved' : 'Annotation updated');
+  });
+  $('annot-pop-cancel').addEventListener('click', closeEditor);
+  $('annot-pop-delete').addEventListener('click', function () {
+    var a = annotations.find(function (x) { return x.id === editingId; });
+    if (a) deleteAnnotation(a);
+  });
+  $('annot-pop-note').addEventListener('keydown', function (e) {
+    if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') { e.preventDefault(); $('annot-pop-save').click(); }
+  });
+  $('annot-toggle').addEventListener('click', function () {
+    if (document.body.classList.contains('annot-open')) closePanel(); else openPanel();
+  });
+  $('annot-close').addEventListener('click', closePanel);
+  $('annot-list').addEventListener('click', function (e) {
+    var item = e.target.closest('.annot-item'); if (!item) return;
+    var a = annotations.find(function (x) { return x.id === item.dataset.id; }); if (!a) return;
+    var act = e.target.getAttribute('data-act');
+    if (act === 'del') { deleteAnnotation(a); return; }
+    if (act === 'edit') { openEditor(a, window.innerWidth - 380, 140); return; }
+    scrollToAnnotation(a);
+  });
+
+  /* ---------- export / import ---------- */
+  function download(name, text, mime) {
+    var blob = new Blob([text], { type: mime });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 500);
+  }
+  $('annot-export-json').addEventListener('click', function () {
+    var stamp = new Date().toISOString().slice(0, 10);
+    download('annotations-' + stamp + '.json', JSON.stringify({
+      doc: document.title, url: location.href, exportedAt: new Date().toISOString(),
+      annotations: sortAnnotations().map(clean)
+    }, null, 2), 'application/json');
+  });
+  $('annot-export-md').addEventListener('click', function () {
+    var stamp = new Date().toISOString().slice(0, 10);
+    var md = '# Annotations — ' + document.title + '\n\n';
+    md += 'Source: ' + location.href + '\n\nExported: ' + new Date().toLocaleString() + '\n\n';
+    sortAnnotations().forEach(function (a, i) {
+      md += '## ' + (i + 1) + '. “' + a.quote + '”\n\n';
+      md += (a.note ? a.note : '_(no note)_') + '\n\n';
+      md += '- Section: ' + (a.section || 'Document') + '\n';
+      md += '- Colour: ' + (COLOR_NAMES[a.color] || a.color) + '\n';
+      md += '- Updated: ' + new Date(a.updated || a.created).toLocaleString() + '\n\n';
+    });
+    download('annotations-' + stamp + '.md', md, 'text/markdown');
+  });
+  $('annot-import-btn').addEventListener('click', function () { $('annot-import-file').click(); });
+  $('annot-import-file').addEventListener('change', function (e) {
+    var f = e.target.files && e.target.files[0]; if (!f) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      try {
+        var data = JSON.parse(reader.result);
+        var arr = Array.isArray(data) ? data : (data && data.annotations);
+        if (!Array.isArray(arr)) throw new Error('bad file');
+        var added = 0;
+        arr.forEach(function (raw) {
+          if (!raw || !raw.id || annotations.some(function (x) { return x.id === raw.id; })) return;
+          var a = { id: raw.id, color: COLORS[raw.color] ? raw.color : 'yellow', note: raw.note || '',
+            quote: raw.quote || '', quoteRaw: raw.quoteRaw || '', section: raw.section || 'Document',
+            created: raw.created || Date.now(), updated: raw.updated || Date.now(),
+            start: raw.start, startOffset: raw.startOffset, end: raw.end, endOffset: raw.endOffset };
+          a.range = (a.start && a.end) ? makeRange(a) : rangeByQuote(a);
+          annotations.push(a); added++;
+        });
+        persist(); renderHighlights(); renderPanel();
+        toast(added + ' annotation' + (added === 1 ? '' : 's') + ' imported');
+      } catch (err) { toast('Could not read that annotation file'); }
+      e.target.value = '';
+    };
+    reader.readAsText(f);
+  });
+  $('annot-clear').addEventListener('click', function () {
+    if (!annotations.length) return;
+    if (confirm('Delete all ' + annotations.length + ' annotations? This cannot be undone.')) {
+      annotations = []; persist(); renderHighlights(); renderPanel(); closeEditor();
+      toast('All annotations deleted');
+    }
+  });
+
+  /* ---------- boot ---------- */
+  function boot() {
+    if (booted) return;
+    booted = true;
+    load();
+    renderHighlights();
+    renderPanel();
+    if (!supportsHighlight) toast('This browser does not support text highlighting; notes still work.');
+    else {
+      try {
+        if (!localStorage.getItem(HINT_KEY)) {
+          setTimeout(function () { toast('Tip: select text to highlight it, then click the highlight to add a note'); }, 900);
+          localStorage.setItem(HINT_KEY, '1');
+        }
+      } catch (e) {}
+    }
+  }
+  function waitForMath(attempt) {
+    attempt = attempt || 0;
+    if (window.MathJax && MathJax.startup && MathJax.startup.promise) {
+      MathJax.startup.promise.then(boot).catch(boot);
+      MathJax.startup.promise.then(function () {
+        if (!booted) return;
+        var changed = false;
+        annotations.forEach(function (a) {
+          if (!a.range) { var r = makeRange(a); if (r) { a.range = r; changed = true; } }
+        });
+        if (changed) renderHighlights();
+        renderPanel();
+      }).catch(function () {});
+      return;
+    }
+    if (attempt < 60) { setTimeout(function () { waitForMath(attempt + 1); }, 100); return; }
+    boot();
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { waitForMath(0); });
+  } else { waitForMath(0); }
+})();
+</script>
+
+</body>
+</html>

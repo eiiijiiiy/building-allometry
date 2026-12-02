@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building allometry and cooling demand — research project</title>
+<meta name="description" content="How the size, shape and arrangement of buildings shape cooling energy demand — from a single building to a city, and around the world.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f8f6f1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Building allometry and cooling demand — research project">
+<meta property="og:description" content="How the size, shape and arrangement of buildings shape cooling energy demand — from a single building to a city, and around the world.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e5c57'/%3E%3Crect x='6' y='19' width='4' height='7' rx='1' fill='%23f8f6f1' opacity='.55'/%3E%3Crect x='12' y='14' width='4' height='12' rx='1' fill='%23f8f6f1' opacity='.75'/%3E%3Crect x='18' y='9' width='4' height='17' rx='1' fill='%23f8f6f1'/%3E%3Crect x='24' y='5' width='3' height='21' rx='1' fill='%23f8f6f1' opacity='.7'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site/site.css">
+<script>(function(){try{var s=localStorage.getItem('ba-theme');var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',s||(d?'dark':'light'));}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="Building allometry and cooling demand — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+  <rect x="3" y="19" width="6" height="10" rx="1.4" fill="currentColor" opacity=".38"/>
+  <rect x="12" y="12" width="6" height="17" rx="1.4" fill="currentColor" opacity=".62"/>
+  <rect x="21" y="5" width="6" height="24" rx="1.4" fill="currentColor"/>
+  <path d="M3 21.5 30 4.5" stroke="currentColor" stroke-width="1.3" opacity=".55" stroke-linecap="round"/>
+</svg>
+      <span class="brand-text">
+        <strong>Building allometry</strong>
+        <span>&amp; cooling demand</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="Site sections">
+        <a href="index.html" class="is-active" aria-current="page">Overview</a>
+        <a href="abstract.html">Abstract</a>
+        <a href="introduction.html">Introduction</a>
+        <a href="methods.html">Methods</a>
+        <a href="results.html">Results</a>
+        <a href="discussion.html">Discussion</a>
+        <span class="nav-sep" aria-hidden="true"></span>
+        <a href="literature-review.html">Literature</a>
+        <a href="concepts.html">Concepts</a>
+    </nav>
+    <div class="header-tools">
+      <span class="local-badge" title="Served from the local research workspace"><span class="dot" aria-hidden="true"></span>local build</span>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch colour theme" title="Switch colour theme">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+  <circle cx="12" cy="12" r="4.2"/>
+  <path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/>
+</svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow">Research project · working paper · top-venue target</p>
+      <h1>Building allometry<br><span class="amp">and</span> cooling demand</h1>
+      <p class="hero-lede">How the size, shape and arrangement of buildings shape cooling energy demand — from a single building to a city, and around the world.</p>
+      <p class="hero-note">A live research site: the paper's five sections are in place as content slots, with the four literature dashboards and the reference pages alongside.</p>
+    </div>
+    <figure class="hero-art">
+      <svg class="hero-plot" viewBox="0 0 560 420" role="img" aria-label="Stylised log–log plot of building volume against received solar energy with a fitted allometric line">
+  <g class="plot-grid" stroke="currentColor" fill="none">
+    <path d="M74 360H516M74 360V44M74 284H516M74 208H516M74 132H516M74 60H516M150 360V44M226 360V44M302 360V44M378 360V44M454 360V44"/>
+  </g>
+  <path class="plot-axis" d="M74 44V360H516" fill="none" stroke="currentColor"/>
+  <g class="plot-dots" fill="currentColor">
+    <circle cx="275.5" cy="211.0" r="3.6"/><circle cx="275.3" cy="232.1" r="4.2"/><circle cx="167.9" cy="312.4" r="4.2"/><circle cx="415.1" cy="143.7" r="2.2"/><circle cx="273.1" cy="259.8" r="2.2"/><circle cx="334.1" cy="229.6" r="3.6"/><circle cx="485.6" cy="107.6" r="2.6"/><circle cx="345.5" cy="184.5" r="4.2"/><circle cx="115.9" cy="340.0" r="4.2"/><circle cx="102.3" cy="340.0" r="3.6"/><circle cx="223.8" cy="267.1" r="2.6"/><circle cx="352.5" cy="194.9" r="3.6"/><circle cx="91.9" cy="340.0" r="3.6"/><circle cx="499.0" cy="134.6" r="2.2"/><circle cx="380.2" cy="180.0" r="3.1"/><circle cx="102.2" cy="340.0" r="4.2"/><circle cx="404.2" cy="140.2" r="3.6"/><circle cx="117.4" cy="340.0" r="2.2"/><circle cx="437.4" cy="167.4" r="2.2"/><circle cx="282.7" cy="241.6" r="3.6"/><circle cx="262.1" cy="243.6" r="3.1"/><circle cx="228.1" cy="268.8" r="3.1"/><circle cx="226.4" cy="298.5" r="2.2"/><circle cx="145.2" cy="315.6" r="2.2"/><circle cx="94.5" cy="336.9" r="4.2"/><circle cx="167.2" cy="311.1" r="4.2"/><circle cx="168.2" cy="306.4" r="3.6"/><circle cx="137.8" cy="318.1" r="3.6"/><circle cx="495.9" cy="165.1" r="4.2"/><circle cx="214.7" cy="280.6" r="2.2"/><circle cx="176.4" cy="281.6" r="4.2"/><circle cx="131.1" cy="340.0" r="2.6"/><circle cx="177.4" cy="300.7" r="3.1"/><circle cx="430.4" cy="192.9" r="3.6"/><circle cx="120.1" cy="340.0" r="2.6"/><circle cx="96.4" cy="340.0" r="3.1"/><circle cx="242.4" cy="227.2" r="3.6"/><circle cx="431.3" cy="171.8" r="2.6"/><circle cx="445.3" cy="153.4" r="2.6"/><circle cx="425.3" cy="170.8" r="2.6"/><circle cx="387.4" cy="196.6" r="4.2"/><circle cx="170.6" cy="321.6" r="3.6"/><circle cx="451.7" cy="126.7" r="2.2"/><circle cx="134.7" cy="318.6" r="4.2"/><circle cx="484.7" cy="128.3" r="3.1"/><circle cx="262.5" cy="278.1" r="4.2"/><circle cx="291.3" cy="198.0" r="2.2"/><circle cx="141.8" cy="318.7" r="3.6"/><circle cx="319.3" cy="235.2" r="3.1"/><circle cx="177.1" cy="287.1" r="2.6"/><circle cx="397.1" cy="194.7" r="2.6"/><circle cx="114.8" cy="340.0" r="2.6"/><circle cx="205.6" cy="247.8" r="2.2"/><circle cx="238.5" cy="258.9" r="3.6"/><circle cx="492.0" cy="102.3" r="4.2"/><circle cx="478.2" cy="100.9" r="4.2"/><circle cx="104.4" cy="340.0" r="3.1"/><circle cx="484.7" cy="131.3" r="2.2"/>
+  </g>
+  <path class="plot-ref" d="M80 350C180 318 320 250 512 150" fill="none" stroke="currentColor" stroke-dasharray="3 7"/>
+  <path class="plot-fit" d="M80 356C180 306 320 224 512 104" fill="none" stroke-width="2.4" stroke-linecap="round"/>
+  <g class="plot-labels" fill="currentColor">
+    <text x="295" y="398" text-anchor="middle">log building volume</text>
+    <text x="34" y="202" text-anchor="middle" transform="rotate(-90 34 202)">log received irradiance</text>
+  </g>
+  <text class="plot-annot" x="404" y="96" fill="currentColor">slope &#946; &#8776; 0.8</text>
+  <text class="plot-annot plot-annot-dim" x="176" y="330" fill="currentColor">2/3 reference</text>
+</svg>
+      <figcaption>Received solar energy against building volume, across three 3D city models.</figcaption>
+    </figure>
+  </div>
+</section>
+
+
+<section class="section" id="paper">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="eyebrow">The paper</p>
+      <h2>Five sections, one argument</h2>
+      <p class="sec-desc">Every section page exists with its numbering, cross-links and the content that belongs to it. Content slots are ready for the text, added section by section.</p>
+    </header>
+    <ol class="outline">
+    <li class="outline-item">
+    <a href="abstract.html">
+      <span class="outline-num">00</span>
+      <span class="outline-main"><strong>Abstract</strong><span>The whole argument in ~250 words — the gap, the data, the method and the headline findings.</span></span>
+      <span class="outline-meta">content slot</span>
+    </a>
+  </li><li class="outline-item">
+    <a href="introduction.html">
+      <span class="outline-num">01</span>
+      <span class="outline-main"><strong>Introduction</strong><span>Why cooling demand is the right question, what the evidence base cannot yet answer, and the research questions this project asks.</span></span>
+      <span class="outline-meta">content slot</span>
+    </a>
+  </li><li class="outline-item">
+    <a href="methods.html">
+      <span class="outline-num">02</span>
+      <span class="outline-main"><strong>Materials &amp; methods</strong><span>The public statistics, building-stock and 3D datasets, the fitting and simulation pipeline, and what has been validated.</span></span>
+      <span class="outline-meta">draft synthesis</span>
+    </a>
+  </li><li class="outline-item">
+    <a href="results.html">
+      <span class="outline-num">03</span>
+      <span class="outline-main"><strong>Results</strong><span>Allometric exponents across cities, a global OSM panel, and how much of the solar resource urban form actually delivers.</span></span>
+      <span class="outline-meta">content slot</span>
+    </a>
+  </li><li class="outline-item">
+    <a href="discussion.html">
+      <span class="outline-num">04</span>
+      <span class="outline-main"><strong>Discussion</strong><span>What the regularities imply for cooling demand, building-stock models and urban design — and where the evidence stops.</span></span>
+      <span class="outline-meta">content slot</span>
+    </a>
+  </li>
+    </ol>
+    <p class="sec-footnote">Each paper section holds a content slot for its text. The literature reviews and basic concepts are reference pages, kept alongside the paper rather than inside its section sequence. Order, numbering and cross-links update from <code>site/sections.json</code>.</p>
+
+    <div class="ref-strip">
+      <p class="ref-strip-label">Reference material <span>kept alongside the paper, not part of its section sequence</span></p>
+      <div class="ref-strip-links">
+        <a class="ref-card" href="literature-review.html"><strong>Literature review</strong><span>Four mapped corpora — pedestrian shade, building scaling, building energy and 3D solar potential — kept as reference material alongside the paper.</span></a>
+<a class="ref-card" href="concepts.html"><strong>Basic concepts</strong><span>The preliminaries — allometric scaling, urban form, cooling demand, shade and 3D city models — kept as a reference page.</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="reviews">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="eyebrow">Interactive deliverables</p>
+      <h2>Four literature reviews, each a self-contained dashboard</h2>
+      <p class="sec-desc">Every review ships as one portable HTML file: a co-authorship network, filterable evidence tables, and a detail modal for each paper with abstract, authors, venue and citation counts. Open them directly — no server-side components.</p>
+    </header>
+    <div class="review-grid">
+    <article class="review-card" style="--accent-card:#2563eb">
+  <a class="review-thumb" href="urban_shading_literature_review.html" aria-label="Open the Pedestrian shade, sunlight access &amp; cooling interactive review">
+    <img src="site/thumbs/urban-shading.jpg" alt="Preview of the Urban shading interactive review" loading="lazy" decoding="async">
+    <span class="open-pill">Open review <span class="arrow" aria-hidden="true">→</span></span>
+  </a>
+  <div class="review-body">
+    <p class="kicker"><span class="kicker-num">Review 01</span> <span class="kicker-sep">·</span> 30 papers · 14 scholars · 7 collaboration links</p>
+    <h3><a href="urban_shading_literature_review.html">Pedestrian shade, sunlight access &amp; cooling</a></h3>
+    <p class="review-desc">A structured review of 30 works on how urban form, trees and 3D structure shape pedestrian shade, sunlight access and cooling, and why shade is unevenly distributed.</p>
+    <p class="review-finding"><span>Key finding</span>Pedestrian shade is unevenly distributed, and city averages conceal who is exposed.</p>
+    <ul class="chips"><li class="chip">Pedestrian shade &amp; urban form</li><li class="chip">3D data &amp; microclimate</li><li class="chip">Urban cooling &amp; comfort</li></ul>
+    <p class="review-meta">2005–2026 · Urban shading</p>
+  </div>
+</article>
+<article class="review-card" style="--accent-card:#7c3aed">
+  <a class="review-thumb" href="urban_building_scaling_allometry_review.html" aria-label="Open the Urban and building scaling &amp; allometry interactive review">
+    <img src="site/thumbs/building-scaling.jpg" alt="Preview of the Scaling &amp; allometry interactive review" loading="lazy" decoding="async">
+    <span class="open-pill">Open review <span class="arrow" aria-hidden="true">→</span></span>
+  </a>
+  <div class="review-body">
+    <p class="kicker"><span class="kicker-num">Review 02</span> <span class="kicker-sep">·</span> 42 papers · 27 scholars · 34 collaboration links</p>
+    <h3><a href="urban_building_scaling_allometry_review.html">Urban and building scaling &amp; allometry</a></h3>
+    <p class="review-desc">A structured review of 42 works on how city size, urban form and building geometry scale, from urban-scaling theory and allometry to building-level geometry and energy.</p>
+    <p class="review-finding"><span>Key finding</span>Urban scaling is a family of regularities, not a single universal exponent.</p>
+    <ul class="chips"><li class="chip">Scaling theory &amp; socio-economics</li><li class="chip">Urban form &amp; allometry</li><li class="chip">Boundaries, networks &amp; methods</li><li class="chip">Building scaling &amp; energy</li></ul>
+    <p class="review-meta">1971–2025 · Scaling &amp; allometry</p>
+  </div>
+</article>
+<article class="review-card" style="--accent-card:#059669">
+  <a class="review-thumb" href="building_energy_collaboration_network.html" aria-label="Open the Building energy, cooling &amp; heating demand interactive review">
+    <img src="site/thumbs/building-energy.jpg" alt="Preview of the Building energy interactive review" loading="lazy" decoding="async">
+    <span class="open-pill">Open review <span class="arrow" aria-hidden="true">→</span></span>
+  </a>
+  <div class="review-body">
+    <p class="kicker"><span class="kicker-num">Review 03</span> <span class="kicker-sep">·</span> 445 papers · 32 scholars · 52 collaboration links</p>
+    <h3><a href="building_energy_collaboration_network.html">Building energy, cooling &amp; heating demand</a></h3>
+    <p class="review-desc">A curated co-authorship map and review of 446 works on building energy, cooling and heating demand, from metered demand and urban form to stock models and decarbonisation pathways.</p>
+    <p class="review-finding"><span>Key finding</span>Cooling demand is a distribution, not a scalar.</p>
+    <ul class="chips"><li class="chip">City &amp; UBEM</li><li class="chip">Building stock &amp; China</li><li class="chip">District heating &amp; cooling</li><li class="chip">Cooling demand &amp; climate</li></ul>
+    <p class="review-meta">1993–2026 · Building energy</p>
+  </div>
+</article>
+<article class="review-card" style="--accent-card:#d97706">
+  <a class="review-thumb" href="urban_morphology_solar_potential_collaboration_network.html" aria-label="Open the 3D buildings &amp; urban form, solar energy potential interactive review">
+    <img src="site/thumbs/urban-morphology-solar.jpg" alt="Preview of the 3D form &amp; solar interactive review" loading="lazy" decoding="async">
+    <span class="open-pill">Open review <span class="arrow" aria-hidden="true">→</span></span>
+  </a>
+  <div class="review-body">
+    <p class="kicker"><span class="kicker-num">Review 04</span> <span class="kicker-sep">·</span> 295 papers · 36 scholars · 51 collaboration links</p>
+    <h3><a href="urban_morphology_solar_potential_collaboration_network.html">3D buildings &amp; urban form, solar energy potential</a></h3>
+    <p class="review-desc">A curated co-authorship map and review of 295 works on 3D buildings, urban form and solar potential, from CityGML and LiDAR to rooftop and façade PV assessment.</p>
+    <p class="review-finding"><span>Key finding</span>Solar access is a geometric property of urban form.</p>
+    <ul class="chips"><li class="chip">Urban form &amp; solar access</li><li class="chip">Rooftop &amp; facade potential</li><li class="chip">3D city models &amp; GIS</li><li class="chip">Solar radiation &amp; simulation</li><li class="chip">Urban design &amp; climate</li></ul>
+    <p class="review-meta">1996–2026 · 3D form &amp; solar</p>
+  </div>
+</article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="figures">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="eyebrow">Figures</p>
+      <h2>What the data look like</h2>
+      <p class="sec-desc">Selected figures from the analysis. Click any figure to open the full-resolution image.</p>
+    </header>
+    <div class="gallery">
+    <figure class="gallery-item">
+  <a href="figures/osm/allometric_contours.png" class="gallery-link" data-lightbox data-lightbox-caption="Allometric relations of OSM buildings — perimeter–area, perimeter–height, volume–perimeter and height–area densities over the pooled city sample.">
+    <img src="site/thumbs/fig-allometric-contours.jpg" alt="Allometric relations" loading="lazy" decoding="async">
+    <span class="gallery-zoom" aria-hidden="true">&#8599;</span>
+  </a>
+  <figcaption>Allometric relations of OSM buildings — perimeter–area, perimeter–height, volume–perimeter and height–area densities over the pooled city sample.</figcaption>
+</figure>
+<figure class="gallery-item">
+  <a href="figures/osm/city_relations_ghsl/hong_kong.png" class="gallery-link" data-lightbox data-lightbox-caption="Hong Kong inside the GHSL urban centre: the four log–log building relations with their orthogonal-distance fits.">
+    <img src="site/thumbs/fig-ghsl-hong-kong.jpg" alt="Hong Kong fits" loading="lazy" decoding="async">
+    <span class="gallery-zoom" aria-hidden="true">&#8599;</span>
+  </a>
+  <figcaption>Hong Kong inside the GHSL urban centre: the four log–log building relations with their orthogonal-distance fits.</figcaption>
+</figure>
+<figure class="gallery-item">
+  <a href="figures/nyc_solar/nyc_blocked_shares.png" class="gallery-link" data-lightbox data-lightbox-caption="New York: the share of potential irradiance received, and what blocks the rest — self-shading, neighbouring buildings and terrain.">
+    <img src="site/thumbs/fig-nyc-blocked.jpg" alt="New York blocking" loading="lazy" decoding="async">
+    <span class="gallery-zoom" aria-hidden="true">&#8599;</span>
+  </a>
+  <figcaption>New York: the share of potential irradiance received, and what blocks the rest — self-shading, neighbouring buildings and terrain.</figcaption>
+</figure>
+<figure class="gallery-item">
+  <a href="figures/tokyo_solar/tokyo_blocked_shares.png" class="gallery-link" data-lightbox data-lightbox-caption="Tokyo: received and blocked shares of the solar resource on 446,967 building surfaces.">
+    <img src="site/thumbs/fig-tokyo-blocked.jpg" alt="Tokyo blocking" loading="lazy" decoding="async">
+    <span class="gallery-zoom" aria-hidden="true">&#8599;</span>
+  </a>
+  <figcaption>Tokyo: received and blocked shares of the solar resource on 446,967 building surfaces.</figcaption>
+</figure>
+<figure class="gallery-item">
+  <a href="figures/zurich_solar/zurich_blocked_shares.png" class="gallery-link" data-lightbox data-lightbox-caption="Zurich: terrain blocking is a larger share of the total than in the two larger cities.">
+    <img src="site/thumbs/fig-zurich-blocked.jpg" alt="Zurich blocking" loading="lazy" decoding="async">
+    <span class="gallery-zoom" aria-hidden="true">&#8599;</span>
+  </a>
+  <figcaption>Zurich: terrain blocking is a larger share of the total than in the two larger cities.</figcaption>
+</figure>
+<figure class="gallery-item">
+  <a href="figures/shape_analysis/fig_volume_received.png" class="gallery-link" data-lightbox data-lightbox-caption="Received solar energy scales with building volume at an exponent of 0.70–0.87 — close to, but above, the two-thirds surface-area reference.">
+    <img src="site/thumbs/fig-volume-received.jpg" alt="Volume vs received energy" loading="lazy" decoding="async">
+    <span class="gallery-zoom" aria-hidden="true">&#8599;</span>
+  </a>
+  <figcaption>Received solar energy scales with building volume at an exponent of 0.70–0.87 — close to, but above, the two-thirds surface-area reference.</figcaption>
+</figure>
+<figure class="gallery-item">
+  <a href="figures/shape_analysis/fig_mechanism.png" class="gallery-link" data-lightbox data-lightbox-caption="Mechanism: shape explains the resource, morphology explains the neighbours, and concavity explains the self-shading.">
+    <img src="site/thumbs/fig-mechanism.jpg" alt="Mechanism" loading="lazy" decoding="async">
+    <span class="gallery-zoom" aria-hidden="true">&#8599;</span>
+  </a>
+  <figcaption>Mechanism: shape explains the resource, morphology explains the neighbours, and concavity explains the self-shading.</figcaption>
+</figure>
+<figure class="gallery-item">
+  <a href="figures/fig2_segment_shares_2024.png" class="gallery-link" data-lightbox data-lightbox-caption="Hong Kong residential electricity by housing segment, 2024 — the demand-side frame for the building-level question.">
+    <img src="site/thumbs/fig-segment-shares.jpg" alt="HK segment shares" loading="lazy" decoding="async">
+    <span class="gallery-zoom" aria-hidden="true">&#8599;</span>
+  </a>
+  <figcaption>Hong Kong residential electricity by housing segment, 2024 — the demand-side frame for the building-level question.</figcaption>
+</figure>
+<figure class="gallery-item">
+  <a href="figures/fig4_ac_per_capita.png" class="gallery-link" data-lightbox data-lightbox-caption="Air-conditioning electricity per capita by housing segment, derived from the EMSD end-use tables.">
+    <img src="site/thumbs/fig-ac-per-capita.jpg" alt="AC per capita" loading="lazy" decoding="async">
+    <span class="gallery-zoom" aria-hidden="true">&#8599;</span>
+  </a>
+  <figcaption>Air-conditioning electricity per capita by housing segment, derived from the EMSD end-use tables.</figcaption>
+</figure>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="outputs">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="eyebrow">Data &amp; outputs</p>
+      <h2>The files behind the argument</h2>
+      <p class="sec-desc">Working data, notebooks and derived tables live in the repository; these are the consolidated outputs.</p>
+    </header>
+    <div class="split">
+      <div>
+        <h3 class="split-title">Outputs &amp; data</h3>
+        <ul class="file-list">
+        <li><a class="file-link" href="public statistics/hk/hk_residential_energy_and_population.xlsx"><span class="file-kind">XLSX</span><span class="file-text"><strong>Public statistics workbook</strong><span>Six sheets: energy by segment, end-use, ECIB benchmarks, population and sources</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+<li><a class="file-link" href="work/slides_pack/building_allometry_solar_three_slides.pdf"><span class="file-kind">PDF</span><span class="file-text"><strong>Three-slide preview</strong><span>The allometry + solar argument in three slides</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+<li><a class="file-link" href="work/slides_pack/building_allometry_solar_three_slides.pptx"><span class="file-kind">PPTX</span><span class="file-text"><strong>Slides source</strong><span>Editable deck behind the preview PDF</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+<li><a class="file-link" href="work/global_building_sources/global_building_sources.xlsx"><span class="file-kind">XLSX</span><span class="file-text"><strong>Global building source survey</strong><span>Coverage matrix of national and global building datasets</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+<li><a class="file-link" href="README.md"><span class="file-kind">MD</span><span class="file-text"><strong>Data inventory</strong><span>Hong Kong public energy data — what exists, what does not, and why</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+<li><a class="file-link" href="data/emsd/REVIEW.md"><span class="file-kind">MD</span><span class="file-text"><strong>EMSD table review</strong><span>Table-by-table review, data-quality checks and population mapping</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+<li><a class="file-link" href="solar_radiation_notes_corrected.md"><span class="file-kind">MD</span><span class="file-text"><strong>Solar radiation notes</strong><span>Corrected derivation notes for the radiation quantities</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+<li><a class="file-link" href="sources.csv"><span class="file-kind">CSV</span><span class="file-text"><strong>Source register</strong><span>Every external source with URL and retrieval date</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="split-title">Documents &amp; explainers</h3>
+        <ul class="file-list">
+        <li><a class="file-link" href="work/collab_solar/reference.html"><span class="file-kind">HTML</span><span class="file-text"><strong>Reference build — building-energy network</strong><span>Earlier reference implementation of the building-energy collaboration network</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+<li><a class="file-link" href="thermal_balance_explainer.html"><span class="file-kind">HTML</span><span class="file-text"><strong>Thermal balance explainer — irradiation to coil load</strong><span>Interactive derivation: surface and zone heat balances from solar irradiation to cooling coil load</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+<li><a class="file-link" href="citydb-solar-embree/README.md"><span class="file-kind">MD</span><span class="file-text"><strong>CityDB solar toolchain — README</strong><span>The 3D CityDB + Embree solar simulation pipeline</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+        <div class="notice">
+        <p class="notice-label">Not runnable in this build</p>
+        <h3>NYC city scale viewer</h3>
+        <p>needs the Cesium vendor bundle (work/vendor/web-map) and 3D tiles that are not present in this workspace</p>
+        <p class="notice-path"><code>work/cityscale/index.html</code></p>
+      </div><div class="notice">
+        <p class="notice-label">Not runnable in this build</p>
+        <h3>NYC Solar · CityDB viewer</h3>
+        <p>needs viewer/data/export-report.json and vendor/web-map, neither of which is present</p>
+        <p class="notice-path"><code>citydb-solar-embree/viewer/index.html</code></p>
+      </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="index.html" aria-label="Home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+  <rect x="3" y="19" width="6" height="10" rx="1.4" fill="currentColor" opacity=".38"/>
+  <rect x="12" y="12" width="6" height="17" rx="1.4" fill="currentColor" opacity=".62"/>
+  <rect x="21" y="5" width="6" height="24" rx="1.4" fill="currentColor"/>
+  <path d="M3 21.5 30 4.5" stroke="currentColor" stroke-width="1.3" opacity=".55" stroke-linecap="round"/>
+</svg>
+        <span class="brand-text"><strong>Building allometry</strong><span>&amp; cooling demand</span></span>
+      </a>
+      <p>How building size, form and urban geometry shape cooling energy demand. A working research site — part literature map, part paper draft.</p>
+    </div>
+    <div class="footer-col">
+      <h3>The paper</h3>
+      <ul><li><a href="abstract.html">Abstract</a></li>
+<li><a href="introduction.html">Introduction</a></li>
+<li><a href="methods.html">Materials &amp; methods</a></li>
+<li><a href="results.html">Results</a></li>
+<li><a href="discussion.html">Discussion</a></li></ul>
+    </div>
+    <div class="footer-col">
+      <h3>Deliverables</h3>
+      <ul>
+        <li><a href="urban_shading_literature_review.html">Urban shading review</a></li>
+        <li><a href="urban_building_scaling_allometry_review.html">Scaling &amp; allometry review</a></li>
+        <li><a href="building_energy_collaboration_network.html">Building energy review</a></li>
+        <li><a href="urban_morphology_solar_potential_collaboration_network.html">3D form &amp; solar review</a></li>
+        <li><a href="literature-review.html">Literature review page</a></li>
+<li><a href="concepts.html">Basic concepts page</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h3>This build</h3>
+      <p class="footer-note">Static site generated from <code>site/</code> by <code>scripts/build_site.py</code>.<br>
+      Serve it locally with <code>python3 -m http.server 8877</code> and open <code>http://127.0.0.1:8877/</code>.</p>
+    </div>
+  </div>
+  <div class="wrap footer-base">
+    <span>Local research build · 2 December 2026</span>
+    <span>Working paper in progress · intended for a top-venue submission</span>
+  </div>
+</footer>
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close image">×</button>
+  <figure><img id="lightboxImage" alt=""><figcaption id="lightboxCaption"></figcaption></figure>
+</div>
+<script src="site/site.js" defer></script>
+</body>
+</html>
